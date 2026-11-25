@@ -311,3 +311,124 @@ h3 {
 .empty-state p {
   color: var(--text-muted);
 }
+/* ---------- Donation Details ---------- */
+.btn-link {
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--green);
+  background: none;
+  border: none;
+  padding: 0.8rem 0;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  color: var(--green-dark);
+}
+
+.details-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4rem;
+  margin-top: 1.6rem;
+}
+
+.details-info,
+.details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2.4rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+}
+
+.details-info {
+  flex: 2 1 36rem;
+}
+
+.details-form {
+  flex: 1 1 30rem;
+  align-self: flex-start;
+}
+
+.details-info .badge {
+  align-self: flex-start;
+}
+
+.details-list {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 1rem 1.6rem;
+  margin-top: 1.2rem;
+}
+
+.details-list dt {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ---------- Forms (shared) ---------- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.form-field label {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+  font-family: inherit;
+  font-size: 1.5rem;
+  padding: 1.2rem 1.4rem;
+  min-height: 4.4rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--text);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border: 2px solid var(--green);
+}
+
+.form-field .input-error {
+  border: 2px solid var(--red);
+}
+
+.error-text {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--red);
+}
+
+/* ---------- Messages (shared) ---------- */
+.message {
+  font-size: 1.4rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 1rem;
+}
+
+.message-success {
+  color: var(--green-dark);
+  background-color: var(--green-light);
+}
+
+.message-info {
+  color: var(--text-muted);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
