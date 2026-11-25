@@ -17,7 +17,11 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
   const [pickupEnd, setPickupEnd] = useState("");
 
   const [errors, setErrors] = useState({});
-  const [success, setSuccess] = useState({});
+  const [success, setSuccess] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+  }
 
   return (
     <main className="page">
@@ -28,6 +32,163 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
 
       {/* Success message: only shows when success is not "" */}
       {success && <p className="message message-success">{success}</p>}
+
+      <form onSubmit={handleSubmit} noValidate>
+        {/* ----- Food name (text input example) ----- */}
+        <div className="form-field">
+          <label htmlFor="food-name">Food name</label>
+          <input
+            id="food-name"
+            type="text"
+            placeholder="e.g. Wholemeal Bread Loaves"
+            value={foodName}
+            onChange={(e) => setFoodName(e.target.value)}
+            className={errors.foodName ? "input-error" : ""}
+          />
+          {errors.foodName && <p className="error-text">{errors.foodName}</p>}
+        </div>
+
+        {/* ----- Category ----- */}
+        <div className="form-field">
+          <label htmlFor="category">Category</label>
+          <select
+            id="category"
+            value={categoryId}
+            onChange={(e) => setCategoryId(e.target.value)}
+          >
+            <option value="">-- Choose a category --</option>
+            {/* loop through foodcategory */}
+            {foodCategories.map((category) => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
+          </select>
+
+          {errors.categoryId && (
+            <p className="error-text">{errors.categoryId}</p>
+          )}
+        </div>
+
+        {/* ----- Quantity ----- */}
+        <div className="form-field">
+          <label htmlFor="quantity">Quantity</label>
+
+          <input
+            id="quantity" // 2. id (must match htmlFor)
+            type="number" // 3. type
+            min="1"
+            placeholder="e.g. 30"
+            value={quantity} // 4. state variable
+            onChange={(e) => setQuantity(e.target.value)} // 5. setter
+            className={errors.quantity ? "input-error" : ""} // 6. error key
+          />
+          {errors.quantity && <p className="error-text">{errors.quantity}</p>}
+        </div>
+
+        {/* ----- Unit ----- */}
+        <div className="form-field">
+          <label htmlFor="unit">Unit</label>
+
+          <input
+            id="unit"
+            type="text"
+            placeholder="e.g. loaves, packs"
+            value={unit}
+            onChange={(e) => setUnit(e.target.value)}
+            className={errors.unit ? "input-error" : ""}
+          />
+          {errors.unit && <p className="error-text">{errors.unit}</p>}
+        </div>
+
+        {/* ----- Weight ----- */}
+        <div className="form-field">
+          <label htmlFor="weight">Total weight (kg)</label>
+          <input
+            id="weight"
+            type="number"
+            min="0"
+            step="0.1"
+            placeholder="e.g. 15"
+            value={weightKg}
+            onChange={(e) => setWeightKg(e.target.value)}
+            className={errors.weightKg ? "input-error" : ""}
+          />
+          {errors.weightKg && <p className="error-text">{errors.weightKg}</p>}
+        </div>
+
+        {/* ----- Halal (checkbox example: uses checked, not value) ----- */}
+        <div className="checkbox" style={{ marginBottom: "1.6rem" }}>
+          <input
+            id="halal"
+            type="checkbox"
+            checked={isHalal}
+            onChange={(e) => setIsHalal(e.target.checked)}
+          />
+          <label htmlFor="halal">This food is Halal</label>
+        </div>
+
+        {/* -------Storage------- */}
+        <div className="form-field">
+          <label htmlFor="storage">Storage type</label>
+          <select
+            id="storage"
+            value={storageType}
+            onChange={(e) => setStorageType(e.target.value)}
+          >
+            <option value="Room temperature">Room temperature</option>
+            <option value="Chilled">Chilled</option>
+            <option value="Frozen">Frozen</option>
+          </select>
+        </div>
+
+        {/* ----- Expiry time ----- */}
+        <div className="form-field">
+          <label htmlFor="expiry">Expiry time</label>
+          <input
+            id="expiry"
+            type="datetime-local"
+            value={expiryTime}
+            onChange={(e) => setExpiryTime(e.target.value)}
+            className={errors.expiryTime ? "input-error" : ""}
+          />
+          {errors.expiryTime && (
+            <p className="error-text">{errors.expiryTime}</p>
+          )}
+        </div>
+
+        {/* ----- PickupStart  ----- */}
+        <div className="form-field">
+          <label htmlFor="start">Pickup Start</label>
+          <input
+            id="start"
+            type="datetime-local"
+            value={pickupStart}
+            onChange={(e) => setPickupStart(e.target.value)}
+            className={errors.pickupStart ? "input-error" : ""}
+          />
+          {errors.pickupStart && (
+            <p className="error-text">{errors.pickupStart}</p>
+          )}
+        </div>
+
+        {/* ----- PickupEnd ----- */}
+        <div className="form-field">
+          <label htmlFor="end">Pick Up End</label>
+          <input
+            id="end"
+            type="datetime-local"
+            value={pickupEnd}
+            onChange={(e) => setPickupEnd(e.target.value)}
+            className={errors.pickupEnd ? "input-error" : ""}
+          />
+          {errors.pickupEnd && <p className="error-text">{errors.pickupEnd}</p>}
+        </div>
+
+        <button type="submit" className="btn btn-primary">
+          List donation
+        </button>
+      </form>
     </main>
   );
 }

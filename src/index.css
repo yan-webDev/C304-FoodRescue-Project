@@ -389,6 +389,7 @@ h3 {
 }
 
 .form-field input,
+.form-field select,
 .form-field textarea {
   font-family: inherit;
   font-size: 1.5rem;
@@ -400,6 +401,7 @@ h3 {
 }
 
 .form-field input:focus,
+.form-field select:focus,
 .form-field textarea:focus {
   outline: none;
   border: 2px solid var(--green);
