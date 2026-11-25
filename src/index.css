@@ -125,3 +125,189 @@ h3 {
   color: var(--text);
   min-height: 4.4rem;
 }
+
+/* ---------- Page text ---------- */
+.page-subtitle {
+  color: var(--text-muted);
+  margin-top: 0.6rem;
+}
+
+.results-count {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  margin: 1.6rem 0;
+}
+
+/* Hides a label on screen but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Buttons (shared) ---------- */
+.btn {
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 1.2rem 2rem;
+  min-height: 4.4rem;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: var(--white);
+  background-color: var(--green);
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-dark);
+}
+
+.btn-secondary {
+  color: var(--text);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+}
+
+/* ---------- Status badges (shared) ---------- */
+.badge {
+  display: inline-block;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+}
+
+.badge-urgent {
+  color: var(--red);
+  background-color: var(--red-light);
+}
+
+.badge-good {
+  color: var(--green-dark);
+  background-color: var(--green-light);
+}
+
+.badge-neutral {
+  color: var(--text-muted);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+/* ---------- Search and filter bar ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 2.4rem;
+  padding: 1.6rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 1.4rem;
+}
+
+.filters input[type="search"],
+.filters select {
+  font-family: inherit;
+  font-size: 1.5rem;
+  padding: 1rem 1.4rem;
+  min-height: 4.4rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background-color: var(--white);
+  color: var(--text);
+}
+
+.filters input[type="search"] {
+  flex: 1 1 24rem;
+}
+
+.filters input:focus,
+.filters select:focus {
+  outline: none;
+  border: 2px solid var(--green);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 1.8rem;
+  height: 1.8rem;
+  accent-color: var(--green);
+}
+
+/* ---------- Donation cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.card-donor {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tag {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.card .btn {
+  margin-top: auto;
+}
+
+/* ---------- Empty state (shared) ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 4.8rem 2rem;
+  background-color: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: 1.6rem;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+}
