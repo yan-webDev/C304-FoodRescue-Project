@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/* NEW: not from lessons — CSS variables (our colour scheme) */
+:root {
+  /* Greens: do this / good */
+  --green: #2f7d5b;
+  --green-dark: #256b45;
+  --green-light: #e6f2ea;
+
+  /* Reds: hurry / needs attention */
+  --red: #b91c1c;
+  --red-light: #fdecec;
+
+  /* Neutrals */
+  --text: #1e2a24;
+  --text-muted: #5f6b66;
+  --border: #d5dbd3;
+  --bg: #f6f7f3;
+  --white: #ffffff;
+}
+
+/* ---------- Base styles (same idea as the pizza project) ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.5rem;
+  color: var(--text);
+  background-color: var(--bg);
+  min-height: 100vh;
+}
+
+/* Text sizes from our style guide */
+h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+/* ---------- App layout ---------- */
+.page {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 3.2rem 2.4rem;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2.4rem;
+  padding: 1.2rem 2.4rem;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.nav-link {
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-radius: 1rem;
+  padding: 1rem 1.4rem;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  color: var(--green-dark);
+}
+
+.nav-link.active {
+  color: var(--green-dark);
+  background-color: var(--green-light);
+  font-weight: 600;
+}
+
+.viewing-as {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+}
+
+.viewing-as select {
+  font-family: inherit;
+  font-size: 1.4rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background-color: var(--white);
+  color: var(--text);
+  min-height: 4.4rem;
+}
