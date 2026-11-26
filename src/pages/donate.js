@@ -49,7 +49,7 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
     // --- Weight: number above 0 (decimals OK) ---
     // TODO: weightKg is empty OR Number(weightKg) <= 0
     if (weightKg === "" || Number(weightKg) <= 0) {
-      newErrors.quantity = "Weight must be more than 0 kg.";
+      newErrors.weightKg = "Weight must be more than 0 kg.";
     }
 
     // --- Expiry: filled in and in the future ---
@@ -85,46 +85,46 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
       setErrors(newErrors);
       return; // nothing below this runs
     }
+
+    const newDonation = {
+      id: Date.now(), // unique number based on the current time
+      donorId: currentOrg.id, // who is logged in ("Viewing as")
+      foodName: foodName.trim(),
+      categoryId: Number(categoryId), // "1" → 1
+      quantity: Number(quantity),
+      quantityLeft: Number(quantity),
+      unit: unit.trim(),
+      weightKg: Number(weightKg),
+      isHalal: isHalal,
+      storageType: storageType,
+      expiryTime: new Date(expiryTime).toISOString(),
+      pickupStart: new Date(pickupStart).toISOString(),
+      pickupEnd: new Date(pickupEnd).toISOString(),
+      status: "Available",
+      imageUrl: "",
+      createdAt: new Date().toISOString(),
+    };
+
+    setDonations((prev) => [...prev, newDonation]);
+
+    // Feedback
+    setErrors({});
+    setSuccess(
+      `"${newDonation.foodName}" has been listed! Charities can now request it.`,
+    );
+
+    // Clear the form
+    setFoodName("");
+    setCategoryId("");
+    setQuantity("");
+    setUnit("");
+    setWeightKg("");
+    setIsHalal(false);
+    setStorageType("Room temperature");
+    setExpiryTime("");
+    setPickupStart("");
+    setPickupEnd("");
   }
-
-  const newDonation = {
-    id: Date.now(), // unique number based on the current time
-    donorId: currentOrg.id, // who is logged in ("Viewing as")
-    foodName: foodName.trim(),
-    categoryId: Number(categoryId), // "1" → 1
-    quantity: Number(quantity),
-    quantityLeft: Number(quantity),
-    unit: unit.trim(),
-    weightKg: Number(weightKg),
-    isHalal: isHalal,
-    storageType: storageType,
-    expiryTime: new Date(expiryTime).toISOString(),
-    pickupStart: new Date(pickupStart).toISOString(),
-    pickupEnd: new Date(pickupEnd).toISOString(),
-    status: "Available",
-    imageUrl: "",
-    createdAt: new Date().toISOString(),
-  };
-
-  setDonations((prev) => [...prev, newDonation]);
-
-  // Feedback
-  setErrors({});
-  setSuccess(
-    `"${newDonation.foodName}" has been listed! Charities can now request it.`,
-  );
-
-  // Clear the form
-  setFoodName("");
-  setCategoryId("");
-  setQuantity("");
-  setUnit("");
-  setWeightKg("");
-  setIsHalal(false);
-  setStorageType("Room temperature");
-  setExpiryTime("");
-  setPickupStart("");
-  setPickupEnd("");
 
   if (!currentOrg.verified) {
     return (
