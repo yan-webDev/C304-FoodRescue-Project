@@ -105,6 +105,7 @@ function App() {
           requests={requests}
           setRequests={setRequests}
           organisations={organisations}
+          foodCategories={foodCategories}
         />
       )}
 
@@ -144,7 +145,10 @@ function App() {
 
       {/* ----- Admin pages (Linn) ----- */}
       {page === "orgs" && (
-        <Orgs organisations={organisations} setOrganisations={setOrganisations} />
+        <Orgs
+          organisations={organisations}
+          setOrganisations={setOrganisations}
+        />
       )}
     </div>
   );

@@ -1,12 +1,126 @@
 // WX - Donor module
 // My Donations page: the donor's own donations.
 // Features: quantity left, cancel donation, approve or reject charity requests.
+import { useState } from "react";
+import StatusBadge from "../components/badge";
+import EmptyState from "../components/empty";
+import { findById, formatDateTime, getTimeLeft } from "../helpers/helpers";
 
-function MyDonations() {
+const STATUS_TABS = [
+  "All",
+  "Available",
+  "Fully Reserved",
+  "Cancelled",
+  "Expired",
+];
+
+// ----- One donation (only used on this page) -----
+function DonorDonationCard({ donation, categoryName }) {
+  return (
+    <article className="card">
+      <div className="card-badges">
+        <StatusBadge
+          text={donation.status}
+          type={donation.status === "Available" ? "good" : "neutral"}
+        />
+        {donation.status === "Available" && (
+          <StatusBadge text={getTimeLeft(donation.expiryTime)} type="neutral" />
+        )}
+      </div>
+
+      <h3>{donation.foodName}</h3>
+
+      <p className="card-quantity">
+        <strong>{donation.quantityLeft}</strong> of {donation.quantity}{" "}
+        {donation.unit} left
+      </p>
+
+      <p className="card-donor">
+        Pickup: {formatDateTime(donation.pickupStart)} –{" "}
+        {formatDateTime(donation.pickupEnd)}
+      </p>
+
+      <div className="card-tags">
+        <span className="tag">{categoryName}</span>
+        <span className="tag">{donation.storageType}</span>
+        {donation.isHalal && <span className="tag">Halal</span>}
+      </div>
+    </article>
+  );
+}
+
+function MyDonations(
+  currentOrg,
+  donations,
+  setDonations,
+  requests,
+  setRequests,
+  organisations,
+  foodCategories,
+) {
+  const [statusFilter, setStatusFilter] = useState("All");
+
+  // 1. Only THIS donor's donations
+  const myDonations = donations.filter(
+    (donation) => donation.donorId === currentOrg.id,
+  );
+
+  // 2. How many in each tab, e.g. "Available (3)"
+  function countStatus(status) {
+    if (status === "All") return myDonations.length;
+    return myDonations.filter((donation) => donation.status === status).length;
+  }
+
+  // 3. Apply the selected tab
+  const shownDonations = myDonations.filter(
+    (donation) => statusFilter === "All" || donation.status === statusFilter,
+  );
+
+  // 4. Newest first
+  const sortedDonations = [...shownDonations].sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
+  );
+
   return (
     <main className="page">
       <h1>My Donations</h1>
-      <p>Coming soon - WX</p>
+      <p className="page-subtitle">
+        Track your listed food and respond to charity requests.
+      </p>
+
+      {/* ----- Status tabs ----- */}
+      <div className="tabs">
+        {STATUS_TABS.map((status) => (
+          <button
+            key={status}
+            className={statusFilter === status ? "tab active" : "tab"}
+            onClick={() => setStatusFilter(status)}
+          >
+            {status} ({countStatus(status)})
+          </button>
+        ))}
+      </div>
+
+      {/* ----- Cards, or an empty state ----- */}
+      {sortedDonations.length > 0 ? (
+        <div className="card-grid">
+          {sortedDonations.map((donation) => {
+            const category = findById(foodCategories, donation.categoryId);
+            return (
+              <DonorDonationCard
+                key={donation.id}
+                donation={donation}
+                categoryName={category.name}
+              />
+            );
+          })}
+        </div>
+      ) : (
+        <EmptyState
+          title="No donations here yet"
+          message="List your surplus food on the Create Donation page."
+        />
+      )}
     </main>
   );
 }
