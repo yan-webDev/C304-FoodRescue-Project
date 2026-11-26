@@ -21,7 +21,78 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+    setSuccess("");
+
+    const newErrors = {};
+
+    // --- Food name ---
+    if (foodName.trim() === "") {
+      newErrors.foodName = "Please enter the food name.";
+    }
+
+    // --- Category ---
+    if (categoryId === "") {
+      newErrors.categoryId = "Please choose a category.";
+    }
+
+    // --- Quantity: whole number above 0 ---
+    const qty = Number(quantity);
+    if (quantity === "" || !Number.isInteger(qty) || qty <= 0) {
+      newErrors.quantity = "Quantity must be a whole number above 0.";
+    }
+
+    // --- Unit ---
+    if (unit.trim() === "") {
+      newErrors.unit = "Please enter a unit, e.g. loaves or packs.";
+    }
+
+    // --- Weight: number above 0 (decimals OK) ---
+    // TODO: weightKg is empty OR Number(weightKg) <= 0
+    if (weightKg === "" || Number(weightKg) <= 0) {
+      newErrors.quantity = "Weight must be more than 0 kg.";
+    }
+
+    // --- Expiry: filled in and in the future ---
+    if (expiryTime === "") {
+      newErrors.expiryTime = "Please choose when the food expires.";
+    } else if (new Date(expiryTime) <= new Date()) {
+      newErrors.expiryTime = "Expiry time must be in the future.";
+    }
+
+    // --- Pickup start / end filled in ---
+
+    if (pickupStart === "") {
+      newErrors.pickupStart = "Please choose when pickup starts.";
+    }
+    if (pickupEnd === "") {
+      newErrors.pickupEnd = "Please choose when pickup ends.";
+    }
+
+    // --- Pickup window makes sense (only check if both are filled) ---
+    if (pickupStart !== "" && pickupEnd !== "") {
+      if (new Date(pickupEnd) <= new Date(pickupStart)) {
+        newErrors.pickupEnd = "Pickup end must be after pickup start.";
+      } else if (
+        expiryTime !== "" &&
+        new Date(pickupEnd) > new Date(expiryTime)
+      ) {
+        newErrors.pickupEnd = "Pickup must end before the food expires.";
+      }
+    }
+
+    // --- Stop if anything is wrong ---
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return; // nothing below this runs
+    }
   }
+
+  const newDonation = {
+    id: Date.now(), // unique number based on the current time
+    donorId: currentOrg.id, // who is logged in ("Viewing as")
+    foodName: foodName.trim(),
+    categoryId: Number(categoryId), // "1" → 1
+  };
 
   return (
     <main className="page">
