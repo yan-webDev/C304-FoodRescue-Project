@@ -92,7 +92,39 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
     donorId: currentOrg.id, // who is logged in ("Viewing as")
     foodName: foodName.trim(),
     categoryId: Number(categoryId), // "1" → 1
+    quantity: Number(quantity),
+    quantityLeft: Number(quantity),
+    unit: unit.trim(),
+    weightKg: Number(weightKg),
+    isHalal: isHalal,
+    storageType: storageType,
+    expiryTime: new Date(expiryTime).toISOString(),
+    pickupStart: new Date(pickupStart).toISOString(),
+    pickupEnd: new Date(pickupEnd).toISOString(),
+    status: "Available",
+    imageUrl: "",
+    createdAt: new Date().toISOString(),
   };
+
+  setDonations((prev) => [...prev, newDonation]);
+
+  // Feedback
+  setErrors({});
+  setSuccess(
+    `"${newDonation.foodName}" has been listed! Charities can now request it.`,
+  );
+
+  // Clear the form
+  setFoodName("");
+  setCategoryId("");
+  setQuantity("");
+  setUnit("");
+  setWeightKg("");
+  setIsHalal(false);
+  setStorageType("Room temperature");
+  setExpiryTime("");
+  setPickupStart("");
+  setPickupEnd("");
 
   return (
     <main className="page">
