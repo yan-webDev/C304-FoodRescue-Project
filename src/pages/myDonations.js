@@ -20,7 +20,16 @@ function DonorDonationCard({
   categoryName,
   donationRequests,
   organisations,
+  onCancel,
 }) {
+  // How many requests are already approved?
+  const approvedCount = donationRequests.filter(
+    (request) => request.status === "Approved",
+  ).length;
+
+  // Can only cancel if still Available AND nobody approved yet
+  const canCancel = donation.status === "Available" && approvedCount === 0;
+
   return (
     <article className="card">
       <div className="card-badges">
@@ -79,6 +88,14 @@ function DonorDonationCard({
           })
         )}
       </div>
+      {canCancel && (
+        <button
+          className="btn btn-secondary"
+          onClick={() => onCancel(donation.id)}
+        >
+          Cancel donation
+        </button>
+      )}
     </article>
   );
 }
@@ -115,6 +132,26 @@ function MyDonations({
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
   );
 
+  // Cancel a donation (only allowed when nobody has been approved yet)
+  function handleCancelDonation(donationId) {
+    // 1. The donation → "Cancelled"  (same pattern as Yan's handleCancel)
+    setDonations((prev) =>
+      prev.map((donation) =>
+        donation.id === donationId
+          ? { ...donation, status: "Cancelled" }
+          : donation,
+      ),
+    );
+    // 2. Its PENDING requests → "Cancelled"
+    setRequests((prev) =>
+      prev.map((request) =>
+        request.donationId === donationId && request.status === "Pending"
+          ? { ...request, status: "Cancelled" }
+          : request,
+      ),
+    );
+  }
+
   return (
     <main className="page">
       <h1>My Donations</h1>
@@ -141,8 +178,9 @@ function MyDonations({
           {sortedDonations.map((donation) => {
             const category = findById(foodCategories, donation.categoryId);
             const donationRequests = requests.filter(
-              (requests) => requests.donationId === donation.id,
+              (request) => request.donationId === donation.id,
             );
+
             return (
               <DonorDonationCard
                 key={donation.id}
@@ -150,6 +188,7 @@ function MyDonations({
                 categoryName={category.name}
                 donationRequests={donationRequests}
                 organisations={organisations}
+                onCancel={handleCancelDonation}
               />
             );
           })}
