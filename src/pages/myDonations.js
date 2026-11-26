@@ -15,7 +15,12 @@ const STATUS_TABS = [
 ];
 
 // ----- One donation (only used on this page) -----
-function DonorDonationCard({ donation, categoryName }) {
+function DonorDonationCard({
+  donation,
+  categoryName,
+  donationRequests,
+  organisations,
+}) {
   return (
     <article className="card">
       <div className="card-badges">
@@ -44,6 +49,35 @@ function DonorDonationCard({ donation, categoryName }) {
         <span className="tag">{categoryName}</span>
         <span className="tag">{donation.storageType}</span>
         {donation.isHalal && <span className="tag">Halal</span>}
+      </div>
+
+      {/* ----- Requests from charities ----- */}
+      <div className="request-list">
+        <h4>Requests ({donationRequests.length})</h4>
+
+        {donationRequests.length === 0 ? (
+          <p className="muted">No requests yet.</p>
+        ) : (
+          donationRequests.map((request) => {
+            const charity = findById(organisations, request.charityId);
+            return (
+              <div key={request.id} className="request-row">
+                <p>
+                  <strong>{charity.name}</strong> wants {request.quantity}{" "}
+                  {donation.unit}
+                </p>
+
+                {request.note && (
+                  <p className="request-note">“{request.note}”</p>
+                )}
+                <StatusBadge
+                  text={request.status}
+                  type={request.status === "Approved" ? "good" : "neutral"}
+                />
+              </div>
+            );
+          })
+        )}
       </div>
     </article>
   );
@@ -106,11 +140,16 @@ function MyDonations({
         <div className="card-grid">
           {sortedDonations.map((donation) => {
             const category = findById(foodCategories, donation.categoryId);
+            const donationRequests = requests.filter(
+              (requests) => requests.donationId === donation.id,
+            );
             return (
               <DonorDonationCard
                 key={donation.id}
                 donation={donation}
                 categoryName={category.name}
+                donationRequests={donationRequests}
+                organisations={organisations}
               />
             );
           })}
