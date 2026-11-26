@@ -126,6 +126,18 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
   setPickupStart("");
   setPickupEnd("");
 
+  if (!currentOrg.verified) {
+    return (
+      <main className="page">
+        <h1>Create Donation</h1>
+        <p className="message message-info">
+          Your organisation is waiting to be verified by the FoodRescue admin.
+          You can list food once your account has been verified.
+        </p>
+      </main>
+    );
+  }
+
   return (
     <main className="page">
       <h1>Create Donation</h1>
