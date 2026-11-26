@@ -49,7 +49,7 @@ function DonorDonationCard({ donation, categoryName }) {
   );
 }
 
-function MyDonations(
+function MyDonations({
   currentOrg,
   donations,
   setDonations,
@@ -57,7 +57,7 @@ function MyDonations(
   setRequests,
   organisations,
   foodCategories,
-) {
+}) {
   const [statusFilter, setStatusFilter] = useState("All");
 
   // 1. Only THIS donor's donations
