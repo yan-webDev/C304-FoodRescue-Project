@@ -21,6 +21,8 @@ function DonorDonationCard({
   donationRequests,
   organisations,
   onCancel,
+  onApprove,
+  onReject,
 }) {
   // How many requests are already approved?
   const approvedCount = donationRequests.filter(
@@ -83,6 +85,32 @@ function DonorDonationCard({
                   text={request.status}
                   type={request.status === "Approved" ? "good" : "neutral"}
                 />
+
+                {/* Only Pending requests on Available food can be answered */}
+                {request.status === "Pending" &&
+                  donation.status === "Available" && (
+                    <div className="request-actions">
+                      {/* Warn early if this request is too big */}
+                      {request.quantity > donation.quantityLeft && (
+                        <p className="muted">
+                          Only {donation.quantityLeft} {donation.unit} left
+                        </p>
+                      )}
+
+                      <button
+                        className="btn btn-primary"
+                        onClick={() => onApprove(request, donation)}
+                      >
+                        Approve
+                      </button>
+                      <button
+                        className="btn btn-secondary"
+                        onClick={() => onReject(request, donation)}
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  )}
               </div>
             );
           })
@@ -110,31 +138,33 @@ function MyDonations({
   foodCategories,
 }) {
   const [statusFilter, setStatusFilter] = useState("All");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  // 1. Only THIS donor's donations
+  //  Only THIS donor's donations
   const myDonations = donations.filter(
     (donation) => donation.donorId === currentOrg.id,
   );
 
-  // 2. How many in each tab, e.g. "Available (3)"
+  //  How many in each tab, e.g. "Available (3)"
   function countStatus(status) {
     if (status === "All") return myDonations.length;
     return myDonations.filter((donation) => donation.status === status).length;
   }
 
-  // 3. Apply the selected tab
+  // Apply the selected tab
   const shownDonations = myDonations.filter(
     (donation) => statusFilter === "All" || donation.status === statusFilter,
   );
 
-  // 4. Newest first
+  //  Newest first
   const sortedDonations = [...shownDonations].sort(
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
   );
 
   // Cancel a donation (only allowed when nobody has been approved yet)
   function handleCancelDonation(donationId) {
-    // 1. The donation → "Cancelled"  (same pattern as Yan's handleCancel)
+    //  The donation → "Cancelled"  (same pattern as Yan's handleCancel)
     setDonations((prev) =>
       prev.map((donation) =>
         donation.id === donationId
@@ -142,7 +172,7 @@ function MyDonations({
           : donation,
       ),
     );
-    // 2. Its PENDING requests → "Cancelled"
+    //  Its PENDING requests → "Cancelled"
     setRequests((prev) =>
       prev.map((request) =>
         request.donationId === donationId && request.status === "Pending"
@@ -152,12 +182,76 @@ function MyDonations({
     );
   }
 
+  // Approve a charity's request (never more than what's left)
+  function handleApprove(request, donation) {
+    setSuccessMessage("");
+    setErrorMessage("");
+
+    //  Check: enough food left?
+    if (request.quantity > donation.quantityLeft) {
+      setErrorMessage(
+        `Can't approve: only ${donation.quantityLeft} ${donation.unit} left, but ${request.quantity} were requested.`,
+      );
+      return; // stop here
+    }
+
+    //  Update the request
+    setRequests((prev) =>
+      prev.map((r) =>
+        r.id === request.id
+          ? {
+              ...r,
+              status: "Approved",
+              collectionStatus: "Scheduled",
+              pickupTime: donation.pickupStart,
+            }
+          : r,
+      ),
+    );
+
+    // Update the donation's quantity left
+    const newQuantityLeft = donation.quantityLeft - request.quantity;
+
+    setDonations((prev) =>
+      prev.map((d) =>
+        d.id === donation.id
+          ? {
+              ...d,
+              quantityLeft: newQuantityLeft,
+              status: newQuantityLeft === 0 ? "Fully Reserved" : d.status,
+            }
+          : d,
+      ),
+    );
+
+    //  Feedback
+    setSuccessMessage(
+      `Approved ${request.quantity} ${donation.unit} of ${donation.foodName}.`,
+    );
+  }
+
+  // Reject a charity's request
+  function handleReject(request, donation) {
+    setSuccessMessage("");
+    setErrorMessage("");
+
+    setRequests((prev) =>
+      prev.map((r) => (r.id === request.id ? { ...r, status: "Rejected" } : r)),
+    );
+
+    setSuccessMessage(`Request for ${donation.foodName} rejected.`);
+  }
+
   return (
     <main className="page">
       <h1>My Donations</h1>
       <p className="page-subtitle">
         Track your listed food and respond to charity requests.
       </p>
+      {successMessage && (
+        <p className="message message-success">{successMessage}</p>
+      )}
+      {errorMessage && <p className="error-text">{errorMessage}</p>}
 
       {/* ----- Status tabs ----- */}
       <div className="tabs">
@@ -189,6 +283,8 @@ function MyDonations({
                 donationRequests={donationRequests}
                 organisations={organisations}
                 onCancel={handleCancelDonation}
+                onApprove={handleApprove}
+                onReject={handleReject}
               />
             );
           })}
