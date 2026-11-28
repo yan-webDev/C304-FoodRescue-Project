@@ -478,3 +478,141 @@ h3 {
   border-radius: 1rem;
   font-size: 1.4rem;
 }
+
+/* ===================================================== */
+/* ---------- Linn - Admin and Coordination ---------- */
+/* ===================================================== */
+
+/* ---------- Dashboard: number boxes ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 2rem;
+  margin-top: 2.4rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 2rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+}
+
+.stat-label {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stat-note {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Dashboard: sections and lists ---------- */
+.dashboard-section {
+  margin-top: 4rem;
+}
+
+.dashboard-section > .page-subtitle {
+  margin-bottom: 1.6rem;
+}
+
+.dashboard-section > h2 + .simple-list,
+.dashboard-section > h2 + .empty-state,
+.dashboard-section > h2 + .table-wrap {
+  margin-top: 1.6rem;
+}
+
+.simple-list {
+  list-style: none;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+}
+
+.simple-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.6rem 2rem;
+}
+
+.simple-row + .simple-row {
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Dashboard: donor impact table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.5rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 1.4rem 2rem;
+}
+
+.table th {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg);
+}
+
+.table tbody tr + tr td {
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Collection Schedule ---------- */
+.schedule-message {
+  margin-top: 2.4rem;
+}
+
+.distribute-form {
+  margin-top: auto;
+}
+
+.distribute-form .form-field {
+  margin-bottom: 1.2rem;
+}
+
+.distribute-form .btn {
+  width: 100%;
+}
+
+/* ---------- Manage Organisations ---------- */
+.orgs-search {
+  margin-top: 0;
+}
+
+.org-details {
+  grid-template-columns: 8rem 1fr;
+  margin-top: 0;
+  font-size: 1.4rem;
+}
+
+a.btn-link {
+  text-decoration: none;
+  align-self: flex-start;
+}
