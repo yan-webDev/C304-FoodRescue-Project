@@ -4,7 +4,7 @@
 import { useState } from "react";
 import StatusBadge from "../components/badge";
 import EmptyState from "../components/empty";
-import { findById, formatDateTime, getTimeLeft } from "../helpers/helpers";
+import { findById, formatDateTime, getTimeLeft, getPhoto } from "../helpers/helpers";
 
 const STATUS_TABS = [
   "All",
@@ -34,6 +34,8 @@ function DonorDonationCard({
 
   return (
     <article className="card">
+      <img className="card-photo" src={getPhoto(donation)} alt={donation.foodName} />
+
       <div className="card-badges">
         <StatusBadge
           text={donation.status}

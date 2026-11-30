@@ -1,11 +1,11 @@
 // Yan - Charity module
 // Donation Details page: full info about one donation.
-// Features: request form with quantity + note, validation, success message, Back button.
+// Features: breadcrumb back to the list, request form with quantity + note, validation, success message.
 
 import { useState } from "react";
 import StatusBadge from "../components/badge";
 import EmptyState from "../components/empty";
-import { findById, getTimeLeft, isUrgent, formatDateTime } from "../helpers/helpers";
+import { findById, getTimeLeft, isUrgent, formatDateTime, getPhoto } from "../helpers/helpers";
 
 function Details({
   donationId,
@@ -32,7 +32,7 @@ function Details({
       <main className="page">
         <EmptyState title="Donation not found" message="Please go back and choose a donation.">
           <button className="btn btn-secondary" onClick={onBack}>
-            ← Back to Available Donations
+            Go to Available Donations
           </button>
         </EmptyState>
       </main>
@@ -108,13 +108,22 @@ function Details({
 
   return (
     <main className="page details">
-      <button className="btn-link" onClick={onBack}>
-        ← Back to Available Donations
-      </button>
+      {/* Breadcrumb: click "Available Donations" to go back */}
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <button className="breadcrumb-link" onClick={onBack}>
+          Available Donations
+        </button>
+        <span className="breadcrumb-sep" aria-hidden="true">›</span>
+        <span className="breadcrumb-current" aria-current="page">
+          {donation.foodName}
+        </span>
+      </nav>
 
       <div className="details-layout">
         {/* ----- Donation information ----- */}
         <section className="details-info">
+          <img className="details-photo" src={getPhoto(donation)} alt={donation.foodName} />
+
           <StatusBadge
             text={getTimeLeft(donation.expiryTime)}
             type={urgent ? "urgent" : "neutral"}

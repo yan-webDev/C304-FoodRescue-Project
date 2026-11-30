@@ -128,21 +128,18 @@ h3 {
   color: #c9d6cc;
   background: none;
   border: none;
-  border-radius: 999px;
-  padding: 1rem 1.6rem;
+  padding: 1rem 1.2rem;
   min-height: 4.4rem;
   cursor: pointer;
-  transition: color 0.2s, background-color 0.2s;
+  transition: color 0.2s;
 }
 
 .nav-link:hover {
   color: var(--white);
-  background-color: var(--nav-light);
 }
 
 .nav-link.active {
-  color: var(--nav);
-  background-color: var(--sun);
+  color: var(--sun);
   font-weight: 700;
 }
 
@@ -708,6 +705,39 @@ h3 {
   text-decoration: underline;
 }
 
+/* ---------- Breadcrumb (Donation Details) ---------- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.4rem;
+}
+
+.breadcrumb-link {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--green);
+  background: none;
+  border: none;
+  padding: 0.6rem 0;
+  cursor: pointer;
+}
+
+.breadcrumb-link:hover {
+  color: var(--green-dark);
+}
+
+.breadcrumb-sep {
+  color: var(--text-muted);
+}
+
+.breadcrumb-current {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .details-layout {
   display: flex;
   flex-wrap: wrap;
@@ -1110,6 +1140,39 @@ form:not(.distribute-form):not(.add-org-form) {
 a.btn-link {
   text-decoration: none;
   align-self: flex-start;
+}
+
+/* ---------- Food photos (files in public/images) ---------- */
+.card {
+  overflow: hidden;
+}
+
+.card-photo {
+  display: block;
+  width: calc(100% + 4.4rem);
+  height: 17rem;
+  margin: -2.2rem -2.2rem 0.4rem;
+  object-fit: cover;
+  background-color: var(--green-light);
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-photo {
+  transform: scale(1.05);
+}
+
+/* Bigger photo at the top of Donation Details */
+.details-info {
+  overflow: hidden;
+}
+
+.details-photo {
+  display: block;
+  width: calc(100% + 5.6rem);
+  height: 24rem;
+  margin: -2.8rem -2.8rem 0.8rem;
+  object-fit: cover;
+  background-color: var(--green-light);
 }
 
 /* ---------- Phones and small screens ---------- */

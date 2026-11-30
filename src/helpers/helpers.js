@@ -56,3 +56,16 @@ export function formatDateTime(dateText) {
 export function findById(list, id) {
   return list.find((item) => item.id === id);
 }
+// Photo for a donation (files are in public/images).
+// New donations from the form have no photo yet, so use one that matches their category.
+const photoByCategory = {
+  1: "images/bread.jpg", // Bakery
+  2: "images/nasi-lemak.jpg", // Cooked Food
+  3: "images/bananas.jpg", // Fruits & Vegetables
+  4: "images/yoghurt.jpg", // Dairy
+  5: "images/kaya-buns.jpg", // Packaged Food
+};
+
+export function getPhoto(donation) {
+  return "/" + (donation.imageUrl || photoByCategory[donation.categoryId]);
+}

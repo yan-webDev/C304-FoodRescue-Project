@@ -5,7 +5,7 @@
 import { useState } from "react";
 import StatusBadge from "../components/badge";
 import EmptyState from "../components/empty";
-import { findById, formatDateTime } from "../helpers/helpers";
+import { findById, formatDateTime, getPhoto } from "../helpers/helpers";
 
 const STATUS_TABS = ["All", "Scheduled", "Collected", "Distributed"];
 
@@ -44,6 +44,8 @@ function PickupCard({ request, donation, donor, charity, canUpdate, onCollected,
 
   return (
     <article className="card">
+      <img className="card-photo" src={getPhoto(donation)} alt={donation.foodName} />
+
       <div className="card-badges">
         <StatusBadge text={request.collectionStatus} type={badgeType(request.collectionStatus)} />
         {isLate(request) && <StatusBadge text="Pickup time passed" type="urgent" />}

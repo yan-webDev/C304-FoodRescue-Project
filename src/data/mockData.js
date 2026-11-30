@@ -50,17 +50,22 @@ export const users = [
 // status: "Available" | "Fully Reserved" | "Expired" | "Cancelled"
 // quantityLeft = quantity minus all APPROVED requests (Pending ones don't count yet)
 export const donations = [
+  // Available (4) - one from each donor
   { id: 1, donorId: 1, foodName: "Wholemeal Bread Loaves", categoryId: 1, quantity: 30, quantityLeft: 20, unit: "loaves", weightKg: 15, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(1.5), pickupStart: hoursFromNow(0.5), pickupEnd: hoursFromNow(1.5), status: "Available", imageUrl: "images/bread.jpg", createdAt: hoursFromNow(-3) },
   { id: 2, donorId: 3, foodName: "Nasi Lemak Packs", categoryId: 2, quantity: 25, quantityLeft: 25, unit: "packs", weightKg: 10, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(2.5), pickupStart: hoursFromNow(1), pickupEnd: hoursFromNow(2), status: "Available", imageUrl: "images/nasi-lemak.jpg", createdAt: hoursFromNow(-1) },
   { id: 3, donorId: 2, foodName: "Chicken Curry Puffs", categoryId: 1, quantity: 40, quantityLeft: 15, unit: "pieces", weightKg: 4, isHalal: true, storageType: "Chilled", expiryTime: hoursFromNow(6), pickupStart: hoursFromNow(2), pickupEnd: hoursFromNow(4), status: "Available", imageUrl: "images/curry-puffs.jpg", createdAt: hoursFromNow(-5) },
-  { id: 4, donorId: 4, foodName: "Mixed Vegetable Packs", categoryId: 3, quantity: 12, quantityLeft: 12, unit: "packs", weightKg: 6, isHalal: true, storageType: "Chilled", expiryTime: hoursFromNow(20), pickupStart: hoursFromNow(3), pickupEnd: hoursFromNow(6), status: "Available", imageUrl: "images/vegetables.jpg", createdAt: hoursFromNow(-2) },
   { id: 5, donorId: 4, foodName: "Fruit Yoghurt Cups", categoryId: 4, quantity: 48, quantityLeft: 48, unit: "cups", weightKg: 6, isHalal: false, storageType: "Chilled", expiryTime: hoursFromNow(48), pickupStart: hoursFromNow(4), pickupEnd: hoursFromNow(8), status: "Available", imageUrl: "images/yoghurt.jpg", createdAt: hoursFromNow(-4) },
+
+  // Fully Reserved (2) - all food already approved for charities
   { id: 6, donorId: 1, foodName: "Butter Croissants", categoryId: 1, quantity: 20, quantityLeft: 0, unit: "pieces", weightKg: 2, isHalal: false, storageType: "Room temperature", expiryTime: hoursFromNow(5), pickupStart: hoursFromNow(1), pickupEnd: hoursFromNow(3), status: "Fully Reserved", imageUrl: "images/croissants.jpg", createdAt: hoursFromNow(-6) },
+  { id: 9, donorId: 3, foodName: "Chicken Rice Packs", categoryId: 2, quantity: 20, quantityLeft: 0, unit: "packs", weightKg: 9, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(3.5), pickupStart: hoursFromNow(1), pickupEnd: hoursFromNow(2.5), status: "Fully Reserved", imageUrl: "images/chicken-rice.jpg", createdAt: hoursFromNow(-0.5) },
+
+  // Expired (2) - nobody collected in time
   { id: 7, donorId: 2, foodName: "Fried Bee Hoon Trays", categoryId: 2, quantity: 10, quantityLeft: 10, unit: "trays", weightKg: 8, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(-2), pickupStart: hoursFromNow(-5), pickupEnd: hoursFromNow(-3), status: "Expired", imageUrl: "images/bee-hoon.jpg", createdAt: hoursFromNow(-9) },
-  { id: 8, donorId: 1, foodName: "Kaya Buns", categoryId: 1, quantity: 24, quantityLeft: 24, unit: "buns", weightKg: 3, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(4), pickupStart: hoursFromNow(1), pickupEnd: hoursFromNow(3), status: "Available", imageUrl: "images/kaya-buns.jpg", createdAt: hoursFromNow(-2.5) },
-  { id: 9, donorId: 3, foodName: "Chicken Rice Packs", categoryId: 2, quantity: 20, quantityLeft: 20, unit: "packs", weightKg: 9, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(3.5), pickupStart: hoursFromNow(1), pickupEnd: hoursFromNow(2.5), status: "Available", imageUrl: "images/chicken-rice.jpg", createdAt: hoursFromNow(-0.5) },
-  { id: 10, donorId: 4, foodName: "Bananas", categoryId: 3, quantity: 60, quantityLeft: 60, unit: "pieces", weightKg: 7, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(30), pickupStart: hoursFromNow(2), pickupEnd: hoursFromNow(8), status: "Available", imageUrl: "images/bananas.jpg", createdAt: hoursFromNow(-7) },
-  { id: 11, donorId: 4, foodName: "Canned Baked Beans", categoryId: 5, quantity: 36, quantityLeft: 36, unit: "cans", weightKg: 15, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(720), pickupStart: hoursFromNow(24), pickupEnd: hoursFromNow(48), status: "Available", imageUrl: "images/baked-beans.jpg", createdAt: hoursFromNow(-20) },
+  { id: 10, donorId: 4, foodName: "Bananas", categoryId: 3, quantity: 60, quantityLeft: 60, unit: "pieces", weightKg: 7, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(-1), pickupStart: hoursFromNow(-6), pickupEnd: hoursFromNow(-2), status: "Expired", imageUrl: "images/bananas.jpg", createdAt: hoursFromNow(-10) },
+
+  // Cancelled (2) - donor cancelled before anyone was approved
+  { id: 8, donorId: 2, foodName: "Kaya Buns", categoryId: 1, quantity: 24, quantityLeft: 24, unit: "buns", weightKg: 3, isHalal: true, storageType: "Room temperature", expiryTime: hoursFromNow(4), pickupStart: hoursFromNow(1), pickupEnd: hoursFromNow(3), status: "Cancelled", imageUrl: "images/kaya-buns.jpg", createdAt: hoursFromNow(-2.5) },
   { id: 12, donorId: 1, foodName: "Egg Tarts", categoryId: 1, quantity: 15, quantityLeft: 15, unit: "pieces", weightKg: 1, isHalal: false, storageType: "Chilled", expiryTime: hoursFromNow(8), pickupStart: hoursFromNow(2), pickupEnd: hoursFromNow(4), status: "Cancelled", imageUrl: "images/egg-tarts.jpg", createdAt: hoursFromNow(-4) },
 ];
 
@@ -75,4 +80,5 @@ export const requests = [
   { id: 5, donationId: 6, charityId: 6, quantity: 20, note: "Tea break for volunteers.", status: "Rejected", pickupTime: null, collectionStatus: null, peopleServed: null, createdAt: hoursFromNow(-5.5) },
   { id: 6, donationId: 6, charityId: 5, quantity: 20, note: "Morning snacks for elderly residents.", status: "Approved", pickupTime: hoursFromNow(2), collectionStatus: "Distributed", peopleServed: 20, createdAt: hoursFromNow(-5) },
   { id: 7, donationId: 8, charityId: 5, quantity: 12, note: "Tea time for our seniors' activity.", status: "Cancelled", pickupTime: null, collectionStatus: null, peopleServed: null, createdAt: hoursFromNow(-2) },
+  { id: 8, donationId: 9, charityId: 6, quantity: 20, note: "Lunch for families at our West centre.", status: "Approved", pickupTime: hoursFromNow(1.5), collectionStatus: "Scheduled", peopleServed: null, createdAt: hoursFromNow(-0.3) },
 ];

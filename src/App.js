@@ -42,18 +42,21 @@ function App() {
 
   function handleNavigate(newPage) {
     setPage(newPage);
+    window.scrollTo(0, 0); // NEW: not from lessons — start each page at the top
   }
 
   // Charity clicks a donation card → open Donation Details
   function handleSelectDonation(donationId) {
     setSelectedDonationId(donationId);
     setPage("details");
+    window.scrollTo(0, 0); // NEW: not from lessons — show the breadcrumb and photo first
   }
 
-  // Back button on Donation Details → go back to the list
+  // Breadcrumb on Donation Details → go back to the list
   function handleBackToList() {
     setSelectedDonationId(null);
     setPage("available");
+    window.scrollTo(0, 0); // NEW: not from lessons
   }
 
   return (
