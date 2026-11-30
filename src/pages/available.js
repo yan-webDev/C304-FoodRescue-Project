@@ -37,9 +37,11 @@ function Available({ donations, organisations, foodCategories, currentOrg, onSel
   }
 
   // ----- 1. Only food that charities can still request -----
-  const availableDonations = donations.filter(
-    (donation) => donation.status === "Available" && donation.quantityLeft > 0
-  );
+  // Hide food from donors the admin has deactivated
+  const availableDonations = donations.filter((donation) => {
+    const donor = findById(organisations, donation.donorId);
+    return donation.status === "Available" && donation.quantityLeft > 0 && donor.verified;
+  });
 
   // ----- 2. Apply search and filters -----
   const searchText = search.trim().toLowerCase();

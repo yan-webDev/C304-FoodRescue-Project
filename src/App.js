@@ -61,6 +61,8 @@ function App() {
       <Navbar
         users={users}
         organisations={organisations}
+        donations={donations}
+        requests={requests}
         currentUserId={currentUserId}
         currentOrg={currentOrg}
         page={page}

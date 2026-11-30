@@ -1,6 +1,6 @@
 // Linn - Admin and Coordination module
 // Manage Organisations page (admin only): list of all donors and charities.
-// Features: verify or deactivate accounts.
+// Features: add, verify or deactivate organisations.
 
 import { useState } from "react";
 import StatusBadge from "../components/badge";
@@ -75,6 +75,68 @@ function Orgs({ organisations, setOrganisations }) {
   const [search, setSearch] = useState("");
   const [success, setSuccess] = useState("");
 
+  // ----- Add organisation form (Create) -----
+  const [newName, setNewName] = useState("");
+  const [newRole, setNewRole] = useState("donor");
+  const [newArea, setNewArea] = useState("East");
+  const [newAddress, setNewAddress] = useState("");
+  const [newContact, setNewContact] = useState("");
+  const [newHalalOnly, setNewHalalOnly] = useState(false);
+  const [formErrors, setFormErrors] = useState({});
+
+  function handleAddOrg(e) {
+    e.preventDefault();
+    setSuccess("");
+
+    const newErrors = {};
+
+    if (newName.trim() === "") {
+      newErrors.name = "Please enter the organisation name.";
+    } else if (
+      organisations.some((org) => org.name.toLowerCase() === newName.trim().toLowerCase())
+    ) {
+      newErrors.name = "This organisation already exists.";
+    }
+
+    if (newAddress.trim() === "") {
+      newErrors.address = "Please enter the address.";
+    }
+
+    // NEW: not from lessons — Singapore numbers have 8 digits (spaces are OK, e.g. 6000 1001)
+    const digits = newContact.replace(/\s/g, "");
+    if (!/^\d{8}$/.test(digits)) {
+      newErrors.contact = "Contact number must have 8 digits.";
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setFormErrors(newErrors);
+      return;
+    }
+
+    const newOrg = {
+      id: Date.now(),
+      name: newName.trim(),
+      role: newRole,
+      area: newArea,
+      address: newAddress.trim(),
+      contactNumber: newContact.trim(),
+      halalOnly: newRole === "charity" ? newHalalOnly : false,
+      verified: false, // admin still checks it before verifying
+    };
+
+    setOrganisations((prev) => [...prev, newOrg]);
+
+    setFormErrors({});
+    setSuccess(`${newOrg.name} was added. Check it, then click Verify.`);
+
+    setNewName("");
+    setNewRole("donor");
+    setNewArea("East");
+    setNewAddress("");
+    setNewContact("");
+    setNewHalalOnly(false);
+  }
+
   // The admin account is not managed here
   const members = organisations.filter((org) => org.role !== "admin");
 
@@ -130,6 +192,90 @@ function Orgs({ organisations, setOrganisations }) {
       </p>
 
       {success && <p className="message message-success schedule-message">{success}</p>}
+
+      {/* ----- Add organisation (Create) ----- */}
+      <form className="add-org-form" onSubmit={handleAddOrg} noValidate>
+        <h2>Add organisation</h2>
+
+        <div className="form-field">
+          <label htmlFor="org-name">Name</label>
+          <input
+            id="org-name"
+            type="text"
+            placeholder="e.g. Rainbow Food Bank"
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            className={formErrors.name ? "input-error" : ""}
+          />
+          {formErrors.name && <p className="error-text">{formErrors.name}</p>}
+        </div>
+
+        <div className="form-row">
+          <div className="form-field">
+            <label htmlFor="org-role">Type</label>
+            <select id="org-role" value={newRole} onChange={(e) => setNewRole(e.target.value)}>
+              <option value="donor">Donor</option>
+              <option value="charity">Charity</option>
+            </select>
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="org-area">Area</label>
+            <select id="org-area" value={newArea} onChange={(e) => setNewArea(e.target.value)}>
+              <option value="North">North</option>
+              <option value="South">South</option>
+              <option value="East">East</option>
+              <option value="West">West</option>
+              <option value="Central">Central</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="form-row">
+          <div className="form-field">
+            <label htmlFor="org-address">Address</label>
+            <input
+              id="org-address"
+              type="text"
+              placeholder="e.g. Blk 10 Tampines Street 11, #01-01"
+              value={newAddress}
+              onChange={(e) => setNewAddress(e.target.value)}
+              className={formErrors.address ? "input-error" : ""}
+            />
+            {formErrors.address && <p className="error-text">{formErrors.address}</p>}
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="org-contact">Contact number</label>
+            <input
+              id="org-contact"
+              type="text"
+              placeholder="e.g. 6000 1234"
+              value={newContact}
+              onChange={(e) => setNewContact(e.target.value)}
+              className={formErrors.contact ? "input-error" : ""}
+            />
+            {formErrors.contact && <p className="error-text">{formErrors.contact}</p>}
+          </div>
+        </div>
+
+        {/* Halal-only only makes sense for charities */}
+        {newRole === "charity" && (
+          <div className="checkbox" style={{ marginBottom: "1.6rem" }}>
+            <input
+              id="org-halal"
+              type="checkbox"
+              checked={newHalalOnly}
+              onChange={(e) => setNewHalalOnly(e.target.checked)}
+            />
+            <label htmlFor="org-halal">Only accepts Halal food</label>
+          </div>
+        )}
+
+        <button type="submit" className="btn btn-primary">
+          Add organisation
+        </button>
+      </form>
 
       {/* ----- Role tabs ----- */}
       <div className="tabs">

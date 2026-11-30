@@ -1,25 +1,44 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+/* FoodRescue styles - "Market Fresh" theme (team colour scheme)
+   Shared base, navbar and components set up by Yan.
+   Admin and Coordination section (Linn), My Donations section (WX). */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap");
 
 /* NEW: not from lessons — CSS variables (our colour scheme) */
 :root {
-  /* Greens: do this / good */
-  --green: #2f7d5b;
-  --green-dark: #256b45;
-  --green-light: #e6f2ea;
+  /* Greens: main colour / good */
+  --green: #2f6b47;
+  --green-dark: #24543a;
+  --green-light: #e4eadb;
+  --nav: #1f3d2c;
+  --nav-light: #2c5240;
 
-  /* Reds: hurry / needs attention */
-  --red: #b91c1c;
-  --red-light: #fdecec;
+  /* Sunflower: highlight */
+  --sun: #e9b44c;
+  --sun-light: #fbf0d6;
+
+  /* Burnt orange: hurry / needs attention */
+  --red: #c2410c;
+  --red-light: #fdeee5;
 
   /* Neutrals */
-  --text: #1e2a24;
-  --text-muted: #5f6b66;
-  --border: #d5dbd3;
-  --bg: #f6f7f3;
+  --text: #1f2a22;
+  --text-muted: #5d665e;
+  --border: #dcd6c6;
+  --bg: #f4f1e8;
   --white: #ffffff;
+
+  /* Fonts */
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(31, 42, 34, 0.06);
+  --shadow-md: 0 12px 28px rgba(31, 42, 34, 0.12);
 }
 
-/* ---------- Base styles (same idea as the pizza project) ---------- */
+/* ---------- Base styles ---------- */
 * {
   margin: 0;
   padding: 0;
@@ -31,26 +50,33 @@ html {
 }
 
 body {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: 1.5rem;
+  line-height: 1.5;
   color: var(--text);
   background-color: var(--bg);
   min-height: 100vh;
 }
 
-/* Text sizes from our style guide */
-h1 {
-  font-size: 2.8rem;
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
   font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 3.4rem;
 }
 
 h2 {
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: 2.2rem;
 }
 
 h3 {
-  font-size: 1.7rem;
+  font-size: 1.9rem;
   font-weight: 600;
 }
 
@@ -58,82 +84,373 @@ h3 {
 .page {
   max-width: 120rem;
   margin: 0 auto;
-  padding: 3.2rem 2.4rem;
+  padding: 4rem 2.4rem 6.4rem;
 }
 
-/* ---------- Navbar ---------- */
+/* ---------- Navbar: logo left, links centre, icons right ---------- */
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1.2rem 2.4rem;
   padding: 1.2rem 2.4rem;
-  background-color: var(--white);
-  border-bottom: 1px solid var(--border);
+  background-color: var(--nav);
+  color: var(--white);
 }
 
 .logo {
-  font-size: 2rem;
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
   font-weight: 700;
-  color: var(--text);
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.logo-accent {
+  color: var(--sun);
 }
 
 .nav-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.4rem;
-  flex: 1;
 }
 
 .nav-link {
   font-family: inherit;
   font-size: 1.5rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: #c9d6cc;
   background: none;
   border: none;
-  border-radius: 1rem;
-  padding: 1rem 1.4rem;
+  border-radius: 999px;
+  padding: 1rem 1.6rem;
+  min-height: 4.4rem;
   cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
 }
 
 .nav-link:hover {
-  color: var(--green-dark);
+  color: var(--white);
+  background-color: var(--nav-light);
 }
 
 .nav-link.active {
-  color: var(--green-dark);
-  background-color: var(--green-light);
-  font-weight: 600;
+  color: var(--nav);
+  background-color: var(--sun);
+  font-weight: 700;
 }
 
-.viewing-as {
+.nav-actions {
+  flex: 1;
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.8rem;
+}
+
+.nav-menu-wrap {
+  position: relative;
+}
+
+/* Bell button */
+.icon-btn {
+  position: relative;
+  width: 4.4rem;
+  height: 4.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.icon-btn:hover,
+.icon-btn.open {
+  background-color: var(--nav-light);
+}
+
+.bell-badge {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  background-color: var(--red);
+  border: 2px solid var(--nav);
+  border-radius: 999px;
+  animation: pop 0.35s ease-out;
+}
+
+/* Profile button */
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 4.4rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.4rem;
+  font-family: inherit;
+  color: var(--white);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.profile-btn:hover,
+.profile-btn.open {
+  background-color: var(--nav-light);
+}
+
+.caret {
+  font-size: 1.2rem;
+}
+
+.avatar {
+  width: 3.6rem;
+  height: 3.6rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.avatar-lg {
+  width: 4.6rem;
+  height: 4.6rem;
+  font-size: 1.6rem;
+  border: none;
+}
+
+.avatar-sm {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.1rem;
+  border: none;
+}
+
+.avatar-charity {
+  background-color: var(--green);
+}
+
+.avatar-donor {
+  background-color: var(--red);
+}
+
+.avatar-admin {
+  background-color: var(--text);
+}
+
+/* Dropdown panels (bell + profile) */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 1rem);
+  right: 0;
+  z-index: 30;
+  width: 36rem;
+  max-width: calc(100vw - 3.2rem);
+  color: var(--text);
+  background-color: var(--white);
+  border-radius: 1.6rem;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.profile-panel {
+  width: 30rem;
+}
+
+.dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 1.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dropdown-header h2 {
+  font-size: 1.8rem;
+}
+
+.text-btn {
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--green);
+  background: none;
+  border: none;
+  padding: 0.8rem 0.4rem;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+.dropdown-empty {
+  padding: 2.4rem 1.6rem;
+  text-align: center;
   color: var(--text-muted);
 }
 
-.viewing-as select {
+.dropdown-label {
+  padding: 1.2rem 1.6rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.notif-list,
+.account-list {
+  list-style: none;
+  max-height: 36rem;
+  overflow-y: auto;
+}
+
+.notif-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.4rem 1.6rem;
   font-family: inherit;
   font-size: 1.4rem;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.8rem;
-  background-color: var(--white);
+  text-align: left;
   color: var(--text);
-  min-height: 4.4rem;
+  background-color: var(--white);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.notif-row.unread {
+  font-weight: 700;
+  background-color: var(--bg);
+}
+
+.notif-row:hover {
+  background-color: var(--green-light);
+}
+
+.notif-dot {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.6rem;
+  border-radius: 50%;
+}
+
+.notif-good {
+  background-color: var(--green);
+}
+
+.notif-urgent {
+  background-color: var(--red);
+}
+
+.notif-neutral {
+  background-color: var(--text-muted);
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.6rem;
+  background-color: var(--green-light);
+}
+
+.profile-name {
+  font-weight: 700;
+}
+
+.profile-role {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.account-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.6rem;
+  font-family: inherit;
+  text-align: left;
+  color: var(--text);
+  background-color: var(--white);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.account-row:hover {
+  background-color: var(--bg);
+}
+
+.account-row.current {
+  background-color: var(--green-light);
+}
+
+.account-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.account-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.account-role {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.account-check {
+  font-weight: 700;
+  color: var(--green);
 }
 
 /* ---------- Page text ---------- */
 .page-subtitle {
   color: var(--text-muted);
   margin-top: 0.6rem;
+  font-size: 1.6rem;
 }
 
 .results-count {
-  font-size: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
   color: var(--text-muted);
   margin: 1.6rem 0;
 }
@@ -152,11 +469,20 @@ h3 {
 .btn {
   font-family: inherit;
   font-size: 1.5rem;
-  font-weight: 600;
-  padding: 1.2rem 2rem;
+  font-weight: 700;
+  padding: 1.2rem 2.2rem;
   min-height: 4.4rem;
-  border-radius: 1rem;
+  border-radius: 999px;
   cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn-primary {
@@ -167,6 +493,7 @@ h3 {
 
 .btn-primary:hover {
   background-color: var(--green-dark);
+  box-shadow: 0 6px 14px rgba(47, 107, 71, 0.25);
 }
 
 .btn-secondary {
@@ -175,18 +502,23 @@ h3 {
   border: 1px solid var(--border);
 }
 
+.btn-secondary:hover {
+  border-color: var(--text);
+}
+
 /* ---------- Status badges (shared) ---------- */
 .badge {
   display: inline-block;
   font-size: 1.3rem;
-  font-weight: 600;
-  padding: 0.6rem 1rem;
+  font-weight: 700;
+  padding: 0.5rem 1.1rem;
   border-radius: 999px;
 }
 
 .badge-urgent {
-  color: var(--red);
-  background-color: var(--red-light);
+  color: var(--white);
+  background-color: var(--red);
+  animation: pulse 2s ease-in-out infinite;
 }
 
 .badge-good {
@@ -200,6 +532,29 @@ h3 {
   border: 1px solid var(--border);
 }
 
+/* NEW: not from lessons — small animations */
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(194, 65, 12, 0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 /* ---------- Search and filter bar ---------- */
 .filters {
   display: flex;
@@ -210,7 +565,7 @@ h3 {
   padding: 1.6rem;
   background-color: var(--white);
   border: 1px solid var(--border);
-  border-radius: 1.4rem;
+  border-radius: 1.6rem;
 }
 
 .filters input[type="search"],
@@ -220,25 +575,27 @@ h3 {
   padding: 1rem 1.4rem;
   min-height: 4.4rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  background-color: var(--white);
+  border-radius: 999px;
+  background-color: var(--bg);
   color: var(--text);
 }
 
 .filters input[type="search"] {
   flex: 1 1 24rem;
+  padding-left: 1.8rem;
 }
 
 .filters input:focus,
 .filters select:focus {
   outline: none;
-  border: 2px solid var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-light);
 }
 
 .checkbox {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.8rem;
   font-size: 1.4rem;
   cursor: pointer;
 }
@@ -249,7 +606,7 @@ h3 {
   accent-color: var(--green);
 }
 
-/* ---------- Donation cards ---------- */
+/* ---------- Cards (shared) ---------- */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
@@ -260,10 +617,21 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
-  padding: 2rem;
+  padding: 2.2rem;
   background-color: var(--white);
   border: 1px solid var(--border);
-  border-radius: 1.6rem;
+  border-radius: 1.8rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-urgent {
+  border-color: #efc3ad;
 }
 
 .card-badges {
@@ -273,8 +641,18 @@ h3 {
 }
 
 .card-donor {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   color: var(--text-muted);
+}
+
+.card-quantity {
+  color: var(--text-muted);
+}
+
+.card-quantity strong {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: var(--green);
 }
 
 .card-tags {
@@ -284,10 +662,11 @@ h3 {
 }
 
 .tag {
+  font-family: var(--font-mono);
   font-size: 1.2rem;
   color: var(--text-muted);
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--border);
+  padding: 0.4rem 1rem;
+  background-color: var(--bg);
   border-radius: 999px;
 }
 
@@ -304,18 +683,19 @@ h3 {
   text-align: center;
   padding: 4.8rem 2rem;
   background-color: var(--white);
-  border: 1px dashed var(--border);
-  border-radius: 1.6rem;
+  border: 2px dashed var(--border);
+  border-radius: 1.8rem;
 }
 
 .empty-state p {
   color: var(--text-muted);
 }
+
 /* ---------- Donation Details ---------- */
 .btn-link {
   font-family: inherit;
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--green);
   background: none;
   border: none;
@@ -325,6 +705,7 @@ h3 {
 
 .btn-link:hover {
   color: var(--green-dark);
+  text-decoration: underline;
 }
 
 .details-layout {
@@ -339,10 +720,10 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
-  padding: 2.4rem;
+  padding: 2.8rem;
   background-color: var(--white);
   border: 1px solid var(--border);
-  border-radius: 1.6rem;
+  border-radius: 1.8rem;
 }
 
 .details-info {
@@ -352,6 +733,7 @@ h3 {
 .details-form {
   flex: 1 1 30rem;
   align-self: flex-start;
+  border-top: 4px solid var(--sun);
 }
 
 .details-info .badge {
@@ -376,6 +758,10 @@ h3 {
 }
 
 /* ---------- Forms (shared) ---------- */
+form:not(.distribute-form):not(.add-org-form) {
+  max-width: 64rem;
+}
+
 .form-field {
   display: flex;
   flex-direction: column;
@@ -385,7 +771,7 @@ h3 {
 
 .form-field label {
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .form-field input,
@@ -394,17 +780,20 @@ h3 {
   font-family: inherit;
   font-size: 1.5rem;
   padding: 1.2rem 1.4rem;
-  min-height: 4.4rem;
+  min-height: 4.6rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: 1.2rem;
+  background-color: var(--white);
   color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
   outline: none;
-  border: 2px solid var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-light);
 }
 
 .form-field .input-error {
@@ -413,15 +802,27 @@ h3 {
 
 .error-text {
   font-size: 1.3rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--red);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.form-row .form-field {
+  flex: 1;
+  min-width: 16rem;
 }
 
 /* ---------- Messages (shared) ---------- */
 .message {
   font-size: 1.4rem;
-  padding: 1.2rem 1.4rem;
-  border-radius: 1rem;
+  padding: 1.2rem 1.6rem;
+  border-radius: 1.2rem;
+  margin: 1.6rem 0;
 }
 
 .message-success {
@@ -430,9 +831,8 @@ h3 {
 }
 
 .message-info {
-  color: var(--text-muted);
-  background-color: var(--bg);
-  border: 1px solid var(--border);
+  color: var(--text);
+  background-color: var(--sun-light);
 }
 
 /* ---------- Status tabs ---------- */
@@ -446,24 +846,29 @@ h3 {
 .tab {
   font-family: inherit;
   font-size: 1.4rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
   background-color: var(--white);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 1rem 1.6rem;
+  padding: 1rem 1.8rem;
   min-height: 4.4rem;
   cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.tab:hover {
+  border-color: var(--text);
 }
 
 .tab.active {
   color: var(--white);
-  background-color: var(--green);
-  border-color: var(--green);
-  font-weight: 600;
+  background-color: var(--nav);
+  border-color: var(--nav);
+  font-weight: 700;
 }
 
-/* ---------- Request cards ---------- */
+/* ---------- Request cards (Yan) ---------- */
 .request-note {
   font-style: italic;
   color: var(--text-muted);
@@ -475,7 +880,46 @@ h3 {
   gap: 0.4rem;
   padding: 1.2rem 1.4rem;
   background-color: var(--green-light);
-  border-radius: 1rem;
+  border-radius: 1.2rem;
+  font-size: 1.4rem;
+}
+
+/* ---------- My Donations: charity requests (WX) ---------- */
+.request-list {
+  margin-top: 0.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.request-list h4 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.request-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 1.2rem;
+  border-radius: 1.2rem;
+  background-color: var(--bg);
+}
+
+.request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.request-actions .btn {
+  padding: 0.8rem 1.6rem;
+  min-height: 4rem;
   font-size: 1.4rem;
 }
 
@@ -495,20 +939,44 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  padding: 2rem;
+  padding: 2.2rem;
   background-color: var(--white);
   border: 1px solid var(--border);
-  border-radius: 1.6rem;
+  border-radius: 1.8rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:first-child {
+  color: var(--white);
+  background-color: var(--nav);
+  border-color: var(--nav);
+}
+
+.stat-card:first-child .stat-value {
+  color: var(--sun);
+}
+
+.stat-card:first-child .stat-label,
+.stat-card:first-child .stat-note {
+  color: #c9d6cc;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 .stat-label {
-  font-size: 1.3rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .stat-value {
-  font-size: 2.8rem;
+  font-family: var(--font-heading);
+  font-size: 3.4rem;
   font-weight: 700;
   color: var(--text);
 }
@@ -520,7 +988,7 @@ h3 {
 
 /* ---------- Dashboard: sections and lists ---------- */
 .dashboard-section {
-  margin-top: 4rem;
+  margin-top: 4.8rem;
 }
 
 .dashboard-section > .page-subtitle {
@@ -537,7 +1005,8 @@ h3 {
   list-style: none;
   background-color: var(--white);
   border: 1px solid var(--border);
-  border-radius: 1.6rem;
+  border-radius: 1.8rem;
+  overflow: hidden;
 }
 
 .simple-row {
@@ -547,6 +1016,11 @@ h3 {
   justify-content: space-between;
   gap: 1.2rem;
   padding: 1.6rem 2rem;
+  transition: background-color 0.15s;
+}
+
+.simple-row:hover {
+  background-color: var(--bg);
 }
 
 .simple-row + .simple-row {
@@ -558,7 +1032,7 @@ h3 {
   overflow-x: auto;
   background-color: var(--white);
   border: 1px solid var(--border);
-  border-radius: 1.6rem;
+  border-radius: 1.8rem;
 }
 
 .table {
@@ -574,14 +1048,21 @@ h3 {
 }
 
 .table th {
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  background-color: var(--bg);
+  background-color: var(--green-light);
 }
 
 .table tbody tr + tr td {
   border-top: 1px solid var(--border);
+}
+
+.table tbody tr:hover td {
+  background-color: var(--bg);
 }
 
 /* ---------- Collection Schedule ---------- */
@@ -602,6 +1083,20 @@ h3 {
 }
 
 /* ---------- Manage Organisations ---------- */
+.add-org-form {
+  max-width: 72rem;
+  margin: 2.4rem 0;
+  padding: 2.4rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--sun);
+  border-radius: 1.8rem;
+}
+
+.add-org-form h2 {
+  margin-bottom: 1.6rem;
+}
+
 .orgs-search {
   margin-top: 0;
 }
@@ -615,4 +1110,44 @@ h3 {
 a.btn-link {
   text-decoration: none;
   align-self: flex-start;
+}
+
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 900px) {
+  .logo {
+    flex: 1 1 auto;
+  }
+
+  .nav-actions {
+    flex: 0 0 auto;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  .page {
+    padding: 2.4rem 1.6rem 4.8rem;
+  }
+
+  .details-list {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .details-list dd {
+    margin-bottom: 0.8rem;
+  }
 }

@@ -47,7 +47,6 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
     }
 
     // --- Weight: number above 0 (decimals OK) ---
-    // TODO: weightKg is empty OR Number(weightKg) <= 0
     if (weightKg === "" || Number(weightKg) <= 0) {
       newErrors.weightKg = "Weight must be more than 0 kg.";
     }
@@ -60,9 +59,10 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
     }
 
     // --- Pickup start / end filled in ---
-
     if (pickupStart === "") {
       newErrors.pickupStart = "Please choose when pickup starts.";
+    } else if (new Date(pickupStart) <= new Date()) {
+      newErrors.pickupStart = "Pickup start must be in the future.";
     }
     if (pickupEnd === "") {
       newErrors.pickupEnd = "Please choose when pickup ends.";
@@ -142,14 +142,14 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
     <main className="page">
       <h1>Create Donation</h1>
       <p className="page-subtitle">
-        List your surplus food so charities can request it{" "}
+        List your surplus food so charities can request it.
       </p>
 
       {/* Success message: only shows when success is not "" */}
       {success && <p className="message message-success">{success}</p>}
 
       <form onSubmit={handleSubmit} noValidate>
-        {/* ----- Food name (text input example) ----- */}
+        {/* ----- Food name ----- */}
         <div className="form-field">
           <label htmlFor="food-name">Food name</label>
           <input
@@ -170,9 +170,9 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
             id="category"
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
+            className={errors.categoryId ? "input-error" : ""}
           >
             <option value="">-- Choose a category --</option>
-            {/* loop through foodcategory */}
             {foodCategories.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.name}
@@ -188,15 +188,14 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
         {/* ----- Quantity ----- */}
         <div className="form-field">
           <label htmlFor="quantity">Quantity</label>
-
           <input
-            id="quantity" // 2. id (must match htmlFor)
-            type="number" // 3. type
+            id="quantity"
+            type="number"
             min="1"
             placeholder="e.g. 30"
-            value={quantity} // 4. state variable
-            onChange={(e) => setQuantity(e.target.value)} // 5. setter
-            className={errors.quantity ? "input-error" : ""} // 6. error key
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}
+            className={errors.quantity ? "input-error" : ""}
           />
           {errors.quantity && <p className="error-text">{errors.quantity}</p>}
         </div>
@@ -204,7 +203,6 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
         {/* ----- Unit ----- */}
         <div className="form-field">
           <label htmlFor="unit">Unit</label>
-
           <input
             id="unit"
             type="text"
@@ -232,7 +230,7 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
           {errors.weightKg && <p className="error-text">{errors.weightKg}</p>}
         </div>
 
-        {/* ----- Halal (checkbox example: uses checked, not value) ----- */}
+        {/* ----- Halal (checkbox: uses checked, not value) ----- */}
         <div className="checkbox" style={{ marginBottom: "1.6rem" }}>
           <input
             id="halal"
@@ -243,7 +241,7 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
           <label htmlFor="halal">This food is Halal</label>
         </div>
 
-        {/* -------Storage------- */}
+        {/* ----- Storage ----- */}
         <div className="form-field">
           <label htmlFor="storage">Storage type</label>
           <select
@@ -272,7 +270,7 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
           )}
         </div>
 
-        {/* ----- PickupStart  ----- */}
+        {/* ----- Pickup start ----- */}
         <div className="form-field">
           <label htmlFor="start">Pickup Start</label>
           <input
@@ -287,9 +285,9 @@ function Donate({ currentOrg, foodCategories, setDonations }) {
           )}
         </div>
 
-        {/* ----- PickupEnd ----- */}
+        {/* ----- Pickup end ----- */}
         <div className="form-field">
-          <label htmlFor="end">Pick Up End</label>
+          <label htmlFor="end">Pickup End</label>
           <input
             id="end"
             type="datetime-local"

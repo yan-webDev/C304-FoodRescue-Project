@@ -141,12 +141,12 @@ function MyDonations({
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
-  //  Only THIS donor's donations
+  // Only THIS donor's donations
   const myDonations = donations.filter(
     (donation) => donation.donorId === currentOrg.id,
   );
 
-  //  How many in each tab, e.g. "Available (3)"
+  // How many in each tab, e.g. "Available (3)"
   function countStatus(status) {
     if (status === "All") return myDonations.length;
     return myDonations.filter((donation) => donation.status === status).length;
@@ -157,14 +157,14 @@ function MyDonations({
     (donation) => statusFilter === "All" || donation.status === statusFilter,
   );
 
-  //  Newest first
+  // Newest first
   const sortedDonations = [...shownDonations].sort(
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
   );
 
   // Cancel a donation (only allowed when nobody has been approved yet)
   function handleCancelDonation(donationId) {
-    //  The donation → "Cancelled"  (same pattern as Yan's handleCancel)
+    // The donation → "Cancelled" (same pattern as Yan's handleCancel)
     setDonations((prev) =>
       prev.map((donation) =>
         donation.id === donationId
@@ -172,7 +172,7 @@ function MyDonations({
           : donation,
       ),
     );
-    //  Its PENDING requests → "Cancelled"
+    // Its PENDING requests → "Cancelled"
     setRequests((prev) =>
       prev.map((request) =>
         request.donationId === donationId && request.status === "Pending"
@@ -187,7 +187,7 @@ function MyDonations({
     setSuccessMessage("");
     setErrorMessage("");
 
-    //  Check: enough food left?
+    // Check: enough food left?
     if (request.quantity > donation.quantityLeft) {
       setErrorMessage(
         `Can't approve: only ${donation.quantityLeft} ${donation.unit} left, but ${request.quantity} were requested.`,
@@ -195,23 +195,34 @@ function MyDonations({
       return; // stop here
     }
 
-    //  Update the request
+    // Work out what's left first, so we can use it below
+    const newQuantityLeft = donation.quantityLeft - request.quantity;
+
+    // Update the requests:
+    // - this request → Approved
+    // - if the food has run out, other Pending requests for it → Rejected
     setRequests((prev) =>
-      prev.map((r) =>
-        r.id === request.id
-          ? {
-              ...r,
-              status: "Approved",
-              collectionStatus: "Scheduled",
-              pickupTime: donation.pickupStart,
-            }
-          : r,
-      ),
+      prev.map((r) => {
+        if (r.id === request.id) {
+          return {
+            ...r,
+            status: "Approved",
+            collectionStatus: "Scheduled",
+            pickupTime: donation.pickupStart,
+          };
+        }
+        if (
+          newQuantityLeft === 0 &&
+          r.donationId === donation.id &&
+          r.status === "Pending"
+        ) {
+          return { ...r, status: "Rejected" };
+        }
+        return r;
+      }),
     );
 
     // Update the donation's quantity left
-    const newQuantityLeft = donation.quantityLeft - request.quantity;
-
     setDonations((prev) =>
       prev.map((d) =>
         d.id === donation.id
@@ -224,7 +235,7 @@ function MyDonations({
       ),
     );
 
-    //  Feedback
+    // Feedback
     setSuccessMessage(
       `Approved ${request.quantity} ${donation.unit} of ${donation.foodName}.`,
     );
