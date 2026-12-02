@@ -1,5 +1,3 @@
-
-
 # C304-FoodRescue-Project
 
 This repo is for our C304 CA1 Project: FoodRescue, a React web app that brings food donors and charities into one place, so surplus food is collected in time instead of being thrown away.
@@ -46,21 +44,21 @@ Try every role: There is no login in CA1. Click the profile avatar (top right) a
 
 ## 🍞 Problem Statement
 
-Walk past a bakery near closing time and you'll often see trays of bread and pastries still on the shelves. Some will be sold at a discount, but much of it ends up in the bin, even though it is still perfectly good to eat. Across Singapore, this adds up quickly. In 2025 alone, Singapore generated 790,000 tonnes of food waste, and only 18% of it was recycled.
+Walk past a bakery near closing time and you’ll often see trays of bread and pastries still on the shelves. Some will be sold at a discount, but much of it ends up in the bin, even though it is still perfectly good to eat. Across Singapore, this adds up quickly. In 2025 alone, Singapore generated 790,000 tonnes of food waste, and only 18% of it was recycled.
 
 At the same time, food banks, soup kitchens and community groups are working hard to feed families, seniors and individuals who need support. Many of these groups would gladly take surplus food. The challenge is getting the food from the businesses that have it to the charities that need it, before it expires.
 
-Today, this mostly happens through messages, phone calls and social media posts. A bakery might message a few charities it knows, a charity might call around to see who has food, and each side keeps its own notes. Because everything is spread out and recorded by hand, updates get missed, several charities chase the same food, nobody is quite sure who has agreed to collect what, and food can expire while everyone waits for replies. Food charities are stretched, so time wasted on back-and-forth coordination is time they can't spare.
+Today, this mostly happens through messages, phone calls and social media posts. A bakery might message a few charities it knows, a charity might call around to see who has food, and each side keeps its own notes. Because everything is spread out and recorded by hand, updates get missed, several charities chase the same food, nobody is quite sure who has agreed to collect what, and food can expire while everyone waits for replies. Food charities are stretched, so time wasted on back-and-forth coordination is time they can’t spare.
 
 How might we make it easier for food businesses and charities to match surplus food with the people who need it, so more good food is collected in time instead of being thrown away?
 
 ### Pain points
 
-Missed updates: Charities don't know when food has already been taken, so they may travel for nothing.
+Missed updates: Charities don’t know when food has already been taken, so they may travel for nothing.
 
 Duplicated effort: Several charities contact the same donor about the same food.
 
-Unclear ownership: It isn't clear which charity agreed to collect a donation, or how much it is taking.
+Unclear ownership: It isn’t clear which charity agreed to collect a donation, or how much it is taking.
 
 Poor user experience: Donors spend time replying to messages, and food expires while people wait.
 
@@ -68,7 +66,7 @@ Poor user experience: Donors spend time replying to messages, and food expires w
 
 ### Target users
 
-Food donors: Small food businesses such as bakeries, cafés, restaurants, hawker stalls and small supermarkets. They often have unsold food at the end of the day that is still safe to eat for a few hours. They want to donate it, but are too busy to contact different charities, and often don't know if anyone will come to collect it.
+Food donors: Small food businesses such as bakeries, cafés, restaurants, hawker stalls and small supermarkets. They often have unsold food at the end of the day that is still safe to eat for a few hours. They want to donate it, but are too busy to contact different charities, and often don’t know if anyone will come to collect it.
 
 Charities: Small food support groups such as food banks, soup kitchens, welfare homes and community groups. They have limited transport, storage and manpower, and some only accept certain food, like Halal food. They waste time searching through messages for available food and sometimes arrive to find it already taken.
 
@@ -90,7 +88,7 @@ Core values
 
 Charities get what they need. Charities choose the food and the amount they need. They can look for food that suits them, like Halal food or food near them, and food that fits their needs is clearly marked.
 
-One food, one charity. When a donor accepts a charity's request, that food is saved for that charity only. The app never gives away more food than there is, so two charities never come for the same food. Everyone can see who is collecting and when.
+One food, one charity. When a donor accepts a charity’s request, that food is saved for that charity only. The app never gives away more food than there is, so two charities never come for the same food. Everyone can see who is collecting and when.
 
 Urgent food first. Each listing shows how much time is left before it expires. Food that expires soonest is shown first, and expired food cannot be requested.
 
@@ -102,21 +100,21 @@ See where the food goes. Each donation is tracked from the moment it is listed u
 
 Create Donation Listing – List surplus food: name, category, quantity, unit, weight, Halal tag, storage type, expiry time and pickup window. The form checks every field (whole-number quantity, expiry and pickup start in the future, pickup window ends before expiry) and shows error or success messages. Unverified donors cannot list food.
 
-Manage My Donations – See your own donations in status tabs (Available, Fully Reserved, Cancelled, Expired) with quantity left (e.g. "20 of 30 left"). Cancel a donation if nobody has been approved yet.
+Manage My Donations – See your own donations in status tabs (Available, Fully Reserved, Cancelled, Expired) with quantity left (e.g. “20 of 30 left”). Cancel a donation if nobody has been approved yet.
 
-Approve or Reject Requests – See which charities requested your food and approve or reject them. The app won't approve more than the quantity left. When all food is approved, the donation becomes Fully Reserved and other pending requests are rejected automatically.
+Approve or Reject Requests – See which charities requested your food and approve or reject them. The app won’t approve more than the quantity left. When all food is approved, the donation becomes Fully Reserved and other pending requests are rejected automatically.
 
 ### Yan – Charity Module
 
-Browse Available Donations – Food from all verified donors shown as cards with a photo, quantity left, area and an expiry countdown. Food expiring soonest is shown first, food expiring within 3 hours gets a pulsing urgent badge, and food that suits your charity gets a "Matches your needs" badge.
+Browse Available Donations – Food from all verified donors shown as cards with a photo, quantity left, area and an expiry countdown. Food expiring soonest is shown first, food expiring within 3 hours gets a pulsing urgent badge, and food that suits your charity gets a “Matches your needs” badge.
 
-Search and Filter – Search by food name, and filter by category, area, storage type, Halal only or "expiring soon". A "Clear filters" button appears when nothing matches.
+Search and Filter – Search by food name, and filter by category, area, storage type, Halal only or “expiring soon”. A “Clear filters” button appears when nothing matches.
 
-Request Food and Track Requests – Open Donation Details (with a breadcrumb back to the list) and request part or all of a donation with a short note. The form checks the amount and blocks duplicate requests. My Requests shows Pending, Approved, Rejected and Cancelled tabs. Cancel a pending request. The donor's exact address and contact only appear after approval.
+Request Food and Track Requests – Open Donation Details (with a breadcrumb back to the list) and request part or all of a donation with a short note. The form checks the amount and blocks duplicate requests. My Requests shows Pending, Approved, Rejected and Cancelled tabs. Cancel a pending request. The donor’s exact address and contact only appear after approval.
 
 ### Linn – Admin and Coordination Module
 
-Manage Organisations – The admin sees all donor and charity accounts, adds new organisations (with validation), checks each charity against the official Charity Portal, then verifies or deactivates it. Only verified organisations can list or request food, and a deactivated donor's food is hidden.
+Manage Organisations – The admin sees all donor and charity accounts, adds new organisations (with validation), checks each charity against the official Charity Portal, then verifies or deactivates it. Only verified organisations can list or request food, and a deactivated donor’s food is hidden.
 
 Collection Schedule and Status – Approved requests sorted by pickup time, showing who is collecting what, where and when. The charity marks a pickup as Collected, then Distributed (with number of people served). Late pickups get a warning badge. The donor sees the update too, and the admin sees all pickups.
 
@@ -126,15 +124,15 @@ Dashboard – Shows food rescued (kg), pickups scheduled, people served and food
 
 Role-based navigation bar (logo left, links centre, icons right)
 
-Notification bell with unread count, built from real data (new requests for donors, approvals for charities, organisations waiting for verification for the admin), with "Mark all as read"
+Notification bell with unread count, built from real data (new requests for donors, approvals for charities, organisations waiting for verification for the admin), with “Mark all as read”
 
-Profile menu with the "Viewing as (demo)" account switcher
+Profile menu with the “Viewing as (demo)” account switcher
 
 Reusable components: DonationCard, StatusBadge, EmptyState
 
 Food photos on all donation cards and the Donation Details page
 
-"Market Fresh" visual design, hover effects and a phone layout
+“Market Fresh” visual design, hover effects and a phone layout
 
 ## 🧭 Page and Navigation Flow
 
@@ -188,7 +186,7 @@ Donation Details
 
 Charity
 
-One donation's details and request form
+One donation’s details and request form
 
 /donations/:id
 
@@ -226,7 +224,7 @@ Charity: Dashboard · Available Donations · My Requests · Collection Schedule
 
 Admin: Dashboard · Manage Organisations · Collection Schedule
 
-On the right are the notification bell and the profile avatar. The profile menu holds the "Viewing as" switcher to choose which donor, charity or admin is using the app. Donation Details is not in the navigation bar: charities open it by clicking "View details" on a donation card and return to the list using the breadcrumb ("Available Donations › food name").
+On the right are the notification bell and the profile avatar. The profile menu holds the “Viewing as” switcher to choose which donor, charity or admin is using the app. Donation Details is not in the navigation bar: charities open it by clicking “View details” on a donation card and return to the list using the breadcrumb (“Available Donations › food name”).
 
 ### Main user flow
 
@@ -260,7 +258,7 @@ The charity finds the bread on Available Donations, opens Donation Details and r
 
 The bakery sees the request on My Donations and approves it. Quantity left drops to 10.
 
-The pickup appears on the Collection Schedule for both the bakery and the charity, and the charity can now see the bakery's pickup address.
+The pickup appears on the Collection Schedule for both the bakery and the charity, and the charity can now see the bakery’s pickup address.
 
 After collecting the bread, the charity marks it as Collected, and once the food has been given out, marks it as Distributed.
 
@@ -315,7 +313,7 @@ How data moves: all shared data lives in App (lifting state up) and is passed do
 
 ## 🗂️ Mock Data and Planned Backend Entities
 
-All data is in src/data/mockData.js. Names, addresses and phone numbers are made up but realistic (Singapore areas, HDB addresses, 8-digit numbers). Times are calculated from "now", so the demo always shows realistic expiry countdowns. The sample data includes every status (4 Available, 2 Fully Reserved, 2 Expired, 2 Cancelled donations; Pending, Approved, Rejected and Cancelled requests) and one unverified charity to demo verification.
+All data is in src/data/mockData.js. Names, addresses and phone numbers are made up but realistic (Singapore areas, HDB addresses, 8-digit numbers). Times are calculated from “now”, so the demo always shows realistic expiry countdowns. The sample data includes every status (4 Available, 2 Fully Reserved, 2 Expired, 2 Cancelled donations; Pending, Approved, Rejected and Cancelled requests) and one unverified charity to demo verification.
 
 The arrays are linked by ids, exactly like database tables:
 
@@ -419,7 +417,7 @@ GET
 
 /api/donations/:id
 
-One donation's details
+One donation’s details
 
 → FoodDonation
 
@@ -427,7 +425,7 @@ GET
 
 /api/donations/mine
 
-Donor's own donations
+Donor’s own donations
 
 → [FoodDonation]
 
@@ -467,7 +465,7 @@ GET
 
 /api/requests/mine
 
-Charity's own requests
+Charity’s own requests
 
 → [DonationRequest]
 
@@ -541,19 +539,19 @@ Yan Paing Oo
 
 Charity module, shared setup and integration
 
-Features 4–6: Available Donations (cards, search, 5 filters, "Matches your needs", urgent badge, sorting); Donation Details (request form, validation, duplicate check, breadcrumb); My Requests (status tabs, cancel, address only after approval). Shared setup: App.js state and page switching, Navbar (role links, notification bell, profile menu), DonationCard, StatusBadge, EmptyState, helpers, mock data, colour scheme and styling. Integration: merged teammates' branches, fixed integration issues (missing styles, pending requests stuck after food ran out, form validation gaps, deactivated donors' food still showing), added Add Organisation, food photos and the Market Fresh restyle.
+Features 4–6: Available Donations (cards, search, 5 filters, “Matches your needs”, urgent badge, sorting); Donation Details (request form, validation, duplicate check, breadcrumb); My Requests (status tabs, cancel, address only after approval). Shared setup: App.js state and page switching, Navbar (role links, notification bell, profile menu), DonationCard, StatusBadge, EmptyState, helpers, mock data, colour scheme and styling. Integration: merged teammates’ branches, fixed integration issues (missing styles, pending requests stuck after food ran out, form validation gaps, deactivated donors’ food still showing), added Add Organisation, food photos and the Market Fresh restyle.
 
 pages/available.js, pages/details.js, pages/myRequests.js, components/navbar.js, components/card.js, components/badge.js, components/empty.js, helpers/helpers.js, data/mockData.js, App.js, index.css
 
-WX (git name "Jerry")
+WX (git name “Jerry”)
 
 Donor module
 
-Features 1–3: Create Donation (form with full validation, Halal, storage, expiry and pickup window); My Donations (status tabs, quantity left, cancel donation); approve / reject charity requests with the "never approve more than what's left" rule and Fully Reserved status
+Features 1–3: Create Donation (form with full validation, Halal, storage, expiry and pickup window); My Donations (status tabs, quantity left, cancel donation); approve / reject charity requests with the “never approve more than what’s left” rule and Fully Reserved status
 
 pages/donate.js, pages/myDonations.js
 
-Linn (git name "THETMONLINN654")
+Linn (git name “THETMONLINN654”)
 
 Admin and Coordination module
 
@@ -577,11 +575,9 @@ GitHub Insights (commits per collaborator):
 
 Repository: https://github.com/yan-webDev/C304-FoodRescue-Project
 
+Lecturer added as collaborator: eaint-thiri-khit
+
 ## 📚 References
 
 (To be added.)
-
-
-
-
 
