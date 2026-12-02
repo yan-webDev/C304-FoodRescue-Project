@@ -6,13 +6,16 @@
 import { useState } from "react";
 import StatusBadge from "../components/badge";
 import EmptyState from "../components/empty";
-import { findById, formatDateTime } from "../helpers/helpers";
+import { findById, formatDateTime, getPhoto } from "../helpers/helpers";
 
 const STATUS_TABS = ["All", "Pending", "Approved", "Rejected", "Cancelled"];
 
-// Green only for good news (Approved). Everything else is grey.
+// Badge colour for each status: Approved green, Pending yellow, Rejected orange, Cancelled grey
 function badgeType(status) {
-  return status === "Approved" ? "good" : "neutral";
+  if (status === "Approved") return "good";
+  if (status === "Pending") return "pending";
+  if (status === "Rejected") return "rejected";
+  return "neutral";
 }
 
 // ----- One request (only used on this page) -----
@@ -21,46 +24,59 @@ function RequestCard({ request, donation, donor, onCancel }) {
   const isPending = request.status === "Pending";
 
   return (
-    <article className="card request-card">
-      <div className="card-badges">
-        <StatusBadge text={request.status} type={badgeType(request.status)} />
-        {isApproved && request.collectionStatus && (
-          <StatusBadge text={request.collectionStatus} type="neutral" />
-        )}
+    <article className="request-row-card">
+      <img className="row-photo" src={getPhoto(donation)} alt={donation.foodName} />
+
+      {/* ----- Food and request information ----- */}
+      <div className="row-info">
+        <div className="row-title">
+          <h3>{donation.foodName}</h3>
+          <StatusBadge text={request.status} type={badgeType(request.status)} />
+          {isApproved && request.collectionStatus && (
+            <StatusBadge text={request.collectionStatus} type="neutral" />
+          )}
+        </div>
+        <p className="card-donor">
+          From {donor.name} · Requested {formatDateTime(request.createdAt)}
+        </p>
+        <p>
+          You requested <strong>{request.quantity}</strong> {donation.unit}
+        </p>
+        {request.note && <p className="request-note">“{request.note}”</p>}
       </div>
 
-      <h3>{donation.foodName}</h3>
-      <p className="card-donor">From {donor.name}</p>
+      {/* ----- Right side: pickup details, or what happens next ----- */}
+      <div className={isApproved ? "request-side pickup-box" : "request-side"}>
+        {/* Privacy: pickup details only after the donor approves */}
+        {isApproved && (
+          <>
+            <p className="side-label">Pickup details</p>
+            <p>
+              <strong>Pickup:</strong> {formatDateTime(request.pickupTime)}
+            </p>
+            <p>
+              <strong>Address:</strong> {donor.address}
+            </p>
+            <p>
+              <strong>Contact:</strong> {donor.contactNumber}
+            </p>
+          </>
+        )}
 
-      <p>
-        You requested <strong>{request.quantity}</strong> {donation.unit}
-      </p>
-      {request.note && <p className="request-note">“{request.note}”</p>}
-      <p className="card-donor">Requested {formatDateTime(request.createdAt)}</p>
+        {isPending && (
+          <>
+            <p className="muted">Pickup address will show after the donor approves.</p>
+            <button className="btn btn-secondary btn-small" onClick={() => onCancel(request.id)}>
+              Cancel request
+            </button>
+          </>
+        )}
 
-      {/* Privacy: pickup details only after the donor approves */}
-      {isApproved && (
-        <div className="pickup-box">
-          <p>
-            <strong>Pickup:</strong> {formatDateTime(request.pickupTime)}
-          </p>
-          <p>
-            <strong>Address:</strong> {donor.address}
-          </p>
-          <p>
-            <strong>Contact:</strong> {donor.contactNumber}
-          </p>
-        </div>
-      )}
-
-      {isPending && (
-        <>
-          <p className="muted">Pickup address will show after the donor approves.</p>
-          <button className="btn btn-secondary" onClick={() => onCancel(request.id)}>
-            Cancel request
-          </button>
-        </>
-      )}
+        {request.status === "Rejected" && (
+          <p className="muted">The donor could not approve this request.</p>
+        )}
+        {request.status === "Cancelled" && <p className="muted">You cancelled this request.</p>}
+      </div>
     </article>
   );
 }
@@ -109,14 +125,14 @@ function MyRequests({ currentOrg, requests, setRequests, donations, organisation
             className={statusFilter === status ? "tab active" : "tab"}
             onClick={() => setStatusFilter(status)}
           >
-            {status} ({countStatus(status)})
+            {status} <span className="tab-count">{countStatus(status)}</span>
           </button>
         ))}
       </div>
 
-      {/* ----- Request cards, or an empty state ----- */}
+      {/* ----- Request rows, or an empty state ----- */}
       {sortedRequests.length > 0 ? (
-        <div className="card-grid">
+        <div className="my-request-list">
           {sortedRequests.map((request) => {
             const donation = findById(donations, request.donationId);
             const donor = findById(organisations, donation.donorId);

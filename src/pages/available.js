@@ -73,115 +73,123 @@ function Available({ donations, organisations, foodCategories, currentOrg, onSel
 
   return (
     <main className="page">
-      <h1>Available Donations</h1>
-      <p className="page-subtitle">
-        Food from donors near you. Soonest to expire is shown first.
-      </p>
-
-      {/* ----- Search and filter bar ----- */}
-      <section className="filters">
-        <label htmlFor="search" className="visually-hidden">
-          Search food
-        </label>
-        <input
-          id="search"
-          type="search"
-          placeholder="Search food name..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        <label htmlFor="category" className="visually-hidden">
-          Category
-        </label>
-        <select
-          id="category"
-          value={categoryId}
-          onChange={(e) => setCategoryId(Number(e.target.value))}
-        >
-          <option value={0}>All categories</option>
-          {foodCategories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
-
-        <label htmlFor="area" className="visually-hidden">
-          Area
-        </label>
-        <select id="area" value={area} onChange={(e) => setArea(e.target.value)}>
-          <option value="All">All areas</option>
-          {AREAS.map((a) => (
-            <option key={a} value={a}>
-              {a}
-            </option>
-          ))}
-        </select>
-
-        <label htmlFor="storage" className="visually-hidden">
-          Storage type
-        </label>
-        <select id="storage" value={storage} onChange={(e) => setStorage(e.target.value)}>
-          <option value="All">All storage</option>
-          {STORAGE_TYPES.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-
-        <label className="checkbox">
-          <input
-            type="checkbox"
-            checked={halalOnly}
-            onChange={(e) => setHalalOnly(e.target.checked)}
-          />
-          Halal only
-        </label>
-
-        <label className="checkbox">
-          <input
-            type="checkbox"
-            checked={expiringSoon}
-            onChange={(e) => setExpiringSoon(e.target.checked)}
-          />
-          Expiring soon
-        </label>
-      </section>
-
-      <p className="results-count">
-        Showing {sortedDonations.length} of {availableDonations.length} donations
-      </p>
-
-      {/* ----- Cards, or an empty state if nothing matches ----- */}
-      {sortedDonations.length > 0 ? (
-        <div className="card-grid">
-          {sortedDonations.map((donation) => {
-            const donor = findById(organisations, donation.donorId);
-            const category = findById(foodCategories, donation.categoryId);
-            return (
-              <DonationCard
-                key={donation.id}
-                donation={donation}
-                donor={donor}
-                categoryName={category.name}
-                matches={matchesNeeds(donation, donor, currentOrg)}
-                onSelect={onSelectDonation}
-              />
-            );
-          })}
+      <div className="page-head">
+        <div>
+          <h1>Available Donations</h1>
+          <p className="page-subtitle">
+            Food from donors near you. Soonest to expire is shown first.
+          </p>
         </div>
-      ) : (
-        <EmptyState
-          title="No donations match"
-          message="Try another search or clear the filters."
-        >
-          <button className="btn btn-secondary" onClick={handleClearFilters}>
-            Clear filters
+        <p className="results-count">
+          Showing {sortedDonations.length} of {availableDonations.length} donations
+        </p>
+      </div>
+
+      <section className="list-panel">
+        {/* ----- Search and filter bar ----- */}
+        <div className="filters">
+          <label htmlFor="search" className="visually-hidden">
+            Search food
+          </label>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search food name..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+          <label htmlFor="area" className="visually-hidden">
+            Area
+          </label>
+          <select id="area" value={area} onChange={(e) => setArea(e.target.value)}>
+            <option value="All">All areas</option>
+            {AREAS.map((a) => (
+              <option key={a} value={a}>
+                {a}
+              </option>
+            ))}
+          </select>
+
+          <label htmlFor="storage" className="visually-hidden">
+            Storage type
+          </label>
+          <select id="storage" value={storage} onChange={(e) => setStorage(e.target.value)}>
+            <option value="All">All storage</option>
+            {STORAGE_TYPES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={halalOnly}
+              onChange={(e) => setHalalOnly(e.target.checked)}
+            />
+            Halal only
+          </label>
+
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={expiringSoon}
+              onChange={(e) => setExpiringSoon(e.target.checked)}
+            />
+            Expiring soon
+          </label>
+        </div>
+
+        {/* ----- Category chips: click one to filter ----- */}
+        <div className="chips" role="group" aria-label="Category">
+          <button
+            className={categoryId === 0 ? "chip active" : "chip"}
+            onClick={() => setCategoryId(0)}
+          >
+            All
           </button>
-        </EmptyState>
-      )}
+          {foodCategories.map((category) => (
+            <button
+              key={category.id}
+              className={categoryId === category.id ? "chip active" : "chip"}
+              onClick={() => setCategoryId(category.id)}
+            >
+              {category.name}
+            </button>
+          ))}
+        </div>
+
+        {/* ----- Donation rows, or an empty state if nothing matches ----- */}
+        {sortedDonations.length > 0 ? (
+          <div className="donation-list">
+            {sortedDonations.map((donation) => {
+              const donor = findById(organisations, donation.donorId);
+              const category = findById(foodCategories, donation.categoryId);
+              return (
+                <DonationCard
+                  key={donation.id}
+                  donation={donation}
+                  donor={donor}
+                  categoryName={category.name}
+                  matches={matchesNeeds(donation, donor, currentOrg)}
+                  onSelect={onSelectDonation}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <EmptyState
+            title="No donations match"
+            message="Try another search or clear the filters."
+          >
+            <button className="btn btn-secondary" onClick={handleClearFilters}>
+              Clear filters
+            </button>
+          </EmptyState>
+        )}
+      </section>
     </main>
   );
 }

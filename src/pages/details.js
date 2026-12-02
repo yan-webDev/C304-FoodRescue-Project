@@ -43,6 +43,9 @@ function Details({
   const category = findById(foodCategories, donation.categoryId);
   const urgent = isUrgent(donation.expiryTime);
 
+  // How much is left, as a percentage, for the small progress bar
+  const percentLeft = Math.round((donation.quantityLeft / donation.quantity) * 100);
+
   // Has this charity already asked for this food? (Pending or Approved)
   const existingRequest = requests.find(
     (request) =>
@@ -133,32 +136,50 @@ function Details({
             {donor.name} · {donor.area}
           </p>
 
-          <dl className="details-list">
-            <dt>Quantity left</dt>
-            <dd>
-              {donation.quantityLeft} of {donation.quantity} {donation.unit}
-            </dd>
+          {/* Quantity left, with a small progress bar */}
+          <div className="row-qty">
+            <p>
+              <strong>{donation.quantityLeft}</strong> of {donation.quantity} {donation.unit} left
+            </p>
+            <div className="qty-bar">
+              {/* NEW: not from lessons — inline style object sets the bar width */}
+              <div className="qty-fill" style={{ width: `${percentLeft}%` }}></div>
+            </div>
+          </div>
 
-            <dt>Category</dt>
-            <dd>{category.name}</dd>
+          {/* Key facts as small tiles */}
+          <div className="facts">
+            <div className="fact">
+              <span className="fact-label">Category</span>
+              <span className="fact-value">{category.name}</span>
+            </div>
+            <div className="fact">
+              <span className="fact-label">Storage</span>
+              <span className="fact-value">{donation.storageType}</span>
+            </div>
+            <div className="fact">
+              <span className="fact-label">Halal</span>
+              <span className="fact-value">{donation.isHalal ? "Yes" : "No"}</span>
+            </div>
+            <div className="fact">
+              <span className="fact-label">Expires</span>
+              <span className="fact-value">{formatDateTime(donation.expiryTime)}</span>
+            </div>
+            <div className="fact fact-wide">
+              <span className="fact-label">Pickup window</span>
+              <span className="fact-value">
+                {formatDateTime(donation.pickupStart)} – {formatDateTime(donation.pickupEnd)}
+              </span>
+            </div>
+          </div>
 
-            <dt>Storage</dt>
-            <dd>{donation.storageType}</dd>
-
-            <dt>Halal</dt>
-            <dd>{donation.isHalal ? "Yes" : "No"}</dd>
-
-            <dt>Expires</dt>
-            <dd>{formatDateTime(donation.expiryTime)}</dd>
-
-            <dt>Pickup window</dt>
-            <dd>
-              {formatDateTime(donation.pickupStart)} – {formatDateTime(donation.pickupEnd)}
-            </dd>
-
-            <dt>Pickup address</dt>
-            <dd className="muted">Shown after the donor approves your request</dd>
-          </dl>
+          {/* Privacy: the address is only shown after approval (on My Requests) */}
+          <p className="lock-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+            Pickup address and contact are shown after the donor approves your request.
+          </p>
         </section>
 
         {/* ----- Request form, or a message explaining why not ----- */}
