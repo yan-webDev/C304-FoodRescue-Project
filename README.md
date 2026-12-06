@@ -283,7 +283,19 @@ Besides the charity module, Yan set up the shared files that every module uses, 
 - *(to be added by WX)*
 
 **Linn**
-- *(to be added by Linn)*
+Design
+- Followed the team colour scheme strictly on all three pages: green only for good results (Verified, Distributed), red only for urgent items (food expiring within 3 hours, pickup time passed), grey for everything else.
+- Made the Dashboard change with the role: admin sees totals for the whole app, donors see their own impact, charities see their next pickups and requests waiting.
+- Added status tabs with counts on the Collection Schedule (Scheduled, Collected, Distributed) and role tabs on Manage Organisations, so users can filter with one click.
+- Showed "Not verified" organisations first on Manage Organisations, with a link to the Charity Portal, so the admin sees the work to do straight away.
+- Wrapped the donor impact table so it scrolls sideways on small screens instead of breaking the layout.
+
+Logic
+- Food rescued is counted in kg by the share each charity collected (e.g. 20 of 30 loaves from a 15 kg donation = 10 kg), so one donation shared by several charities is not counted twice.
+- Only Approved requests become pickups, and food only counts as rescued once it is Collected or Distributed.
+- Only the charity collecting the food can move a pickup from Scheduled → Collected → Distributed. Donors and the admin can view but not change it.
+- "People served" is optional and accepts digits only, so the Dashboard total is always a whole number.
+- Deactivating an organisation sets verified to false, which the Create Donation and Donation Details pages already check, so a deactivated account is blocked everywhere without changing other modules.
 
 ### Contribution evidence
 - Every file starts with an owner comment, e.g. `// Yan - Charity module`.
