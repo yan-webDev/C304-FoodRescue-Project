@@ -7,7 +7,7 @@ This repo is for our C304 CA1 Project: **FoodRescue**, a React web app that brin
 |---|---|---|
 | Yan Paing Oo | 25036509 | Charity module, shared setup and integration |
 | WX | 25034337 | Donor module |
-| Linn | [Student ID] | Admin and Coordination module |
+| Linn |25036698 | Admin and Coordination module |
 
 ## 🚀 Getting Started (How to Clone and Run)
 
