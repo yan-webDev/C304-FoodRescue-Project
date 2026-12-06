@@ -92,14 +92,17 @@ function Dashboard({ currentOrg, donations, requests, organisations }) {
     return true;
   });
 
-  const rescuedRequests = myRequests.filter((request) => isRescued(request));
+  const rescuedRequests = myRequests.filter(
+    (request) => isRescued(request)
+  );
   const scheduledRequests = myRequests.filter(
     (request) => request.collectionStatus === "Scheduled"
   );
 
   // ----- 3. Food expiring soon (still available, within 3 hours) -----
   const expiringSoon = donations.filter((donation) => {
-    const stillAvailable = donation.status === "Available" && donation.quantityLeft > 0;
+    const stillAvailable =
+      donation.status === "Available" && donation.quantityLeft > 0;
     const mine = role !== "donor" || donation.donorId === currentOrg.id; // donors see only their own
     return stillAvailable && mine && isUrgent(donation.expiryTime);
   });
@@ -132,7 +135,8 @@ function Dashboard({ currentOrg, donations, requests, organisations }) {
   } else {
     extraLabel = "Requests waiting";
     extraValue = requests.filter(
-      (request) => request.charityId === currentOrg.id && request.status === "Pending"
+      (request) => request.charityId === currentOrg.id &&
+        request.status === "Pending"
     ).length;
     extraNote = "Waiting for the donor to approve";
   }
