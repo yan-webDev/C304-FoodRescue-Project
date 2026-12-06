@@ -279,7 +279,8 @@ Besides the charity module, Yan set up the shared files that every module uses, 
 - Pending requests stayed stuck after a donation ran out. They are now handled when the food is fully reserved.
 - Closed gaps in form validation (empty, zero, decimal and too-large quantities on the request form).
 
-**WX**
+**Wei Xiang**
+
 *Design*
 - Added a "N pending" badge on each donation in My Donations, so the donor can see which donations need a reply.
 - Put Approve and Reject side by side on one line, with the "Only N left" warning above them, so the buttons are easier to find and click.
@@ -291,6 +292,7 @@ Besides the charity module, Yan set up the shared files that every module uses, 
 - Reset the "Are you sure?" confirmation after a cancel, so it never stays open on the wrong card.
 
 **Linn**
+
 Design
 - Followed the team colour scheme strictly on all three pages: green only for good results (Verified, Distributed), red only for urgent items (food expiring within 3 hours, pickup time passed), grey for everything else.
 - Made the Dashboard change with the role: admin sees totals for the whole app, donors see their own impact, charities see their next pickups and requests waiting.
