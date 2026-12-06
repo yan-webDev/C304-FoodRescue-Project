@@ -6,7 +6,7 @@ This repo is for our C304 CA1 Project: **FoodRescue**, a React web app that brin
 | Member | Student ID | Module |
 |---|---|---|
 | Yan Paing Oo | 25036509 | Charity module, shared setup and integration |
-| WX | [Student ID] | Donor module |
+| WX | 25034337 | Donor module |
 | Linn | [Student ID] | Admin and Coordination module |
 
 ## 🚀 Getting Started (How to Clone and Run)
@@ -280,23 +280,30 @@ Besides the charity module, Yan set up the shared files that every module uses, 
 - Closed gaps in form validation (empty, zero, decimal and too-large quantities on the request form).
 
 **WX**
-- *(to be added by WX)*
+*Design*
+- Added a "N pending" badge on each donation in My Donations, so the donor can see which donations need a reply.
+- Put Approve and Reject side by side on one line, with the "Only N left" warning above them, so the buttons are easier to find and click.
+- Added a confirm step before cancelling a donation ("Cancel this donation? Pending requests will be cancelled too."), to stop accidental cancels.
+
+*Logic*
+- Donations with more pending requests now appear first in My Donations, then newest first, so the donor answers the urgent ones first.
+- Added a pop-up alert (plus the red message box) when a donor tries to approve more than what is left. The donor now notices the error, and the approval is still blocked.
+- Reset the "Are you sure?" confirmation after a cancel, so it never stays open on the wrong card.
 
 **Linn**
-
-*Design*
+Design
 - Followed the team colour scheme strictly on all three pages: green only for good results (Verified, Distributed), red only for urgent items (food expiring within 3 hours, pickup time passed), grey for everything else.
 - Made the Dashboard change with the role: admin sees totals for the whole app, donors see their own impact, charities see their next pickups and requests waiting.
 - Added status tabs with counts on the Collection Schedule (Scheduled, Collected, Distributed) and role tabs on Manage Organisations, so users can filter with one click.
 - Showed "Not verified" organisations first on Manage Organisations, with a link to the Charity Portal, so the admin sees the work to do straight away.
 - Wrapped the donor impact table so it scrolls sideways on small screens instead of breaking the layout.
 
-*Logic*
+Logic
 - Food rescued is counted in kg by the share each charity collected (e.g. 20 of 30 loaves from a 15 kg donation = 10 kg), so one donation shared by several charities is not counted twice.
 - Only Approved requests become pickups, and food only counts as rescued once it is Collected or Distributed.
 - Only the charity collecting the food can move a pickup from Scheduled → Collected → Distributed. Donors and the admin can view but not change it.
 - "People served" is optional and accepts digits only, so the Dashboard total is always a whole number.
-- Deactivating an organisation sets `verified` to false, which the Create Donation and Donation Details pages already check, so a deactivated account is blocked everywhere without changing other modules.
+- Deactivating an organisation sets verified to false, which the Create Donation and Donation Details pages already check, so a deactivated account is blocked everywhere without changing other modules.
 
 ### Contribution evidence
 - Every file starts with an owner comment, e.g. `// Yan - Charity module`.
@@ -306,6 +313,8 @@ Besides the charity module, Yan set up the shared files that every module uses, 
 **GitHub Insights (commits per collaborator):**
 
 ![GitHub Insights – commits per collaborator](screenshots/github-insights.png)
+
+In the graph, **yan-webDev** is Yan, **WeiXiangWee** is WX and **THETMONLINN654** is Linn. "claude" is not a team member: it is an AI assistant (Claude Code) listed as co-author on one of Linn's commits (`df864ca`), so that same commit is counted under both names.
 
 ## 📸 Screenshots of Core Features
 
@@ -346,3 +355,30 @@ Besides the charity module, Yan set up the shared files that every module uses, 
 
 
 ## 📚 References
+
+### Problem and context (why FoodRescue is needed)
+- Seah, L. H., & Tay, P. L. L. (2026). *Hunger Report III: Landscape Study of Local Food Support*. Institute of Policy Studies, NUS (commissioned by The Food Bank Singapore). https://lkyspp.nus.edu.sg/docs/default-source/ips/hunger-report-part-iii_landscape-study-of-local-food-support.pdf – shows providers lack real-time visibility of surplus food, leading to missed rescue opportunities, overlaps and scheduling conflicts.
+- Ministry of Social and Family Development (2022, 13 February). *Efforts to Prevent Duplication of Food Distribution to Reduce Manpower Wastage and to Ensure Consistency in Distribution Quantities*. https://www.msf.gov.sg/media-room/article/Efforts-To-Prevent-Duplication-Of-Food-Distribution-To-Reduce-Manpower-Wastage-And-To-Ensure-Consistency-In-Distribution-Quantities – food support is often uncoordinated and ad hoc, causing duplication and wastage.
+- National Environment Agency (NEA). *Food Waste Management* – food waste statistics for Singapore. https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/food-waste-management
+- Ministry of Sustainability and the Environment (2026, 7 July). *Written Reply to Parliamentary Question on Food Waste Statistics*. https://www.mse.gov.sg/latest-news/written-reply-to-parliamentary-question-on-food-waste-statistics/
+- Singapore Food Agency (SFA). *Food Donation* – guidelines for food donors. https://www.sfa.gov.sg/food-safety-tips/safe-food-practices/food-donation
+- Singapore Statutes Online. *Good Samaritan Food Donation Act 2024*. https://sso.agc.gov.sg/Act/GSFDA2024
+- The Food Bank Singapore. *About Us*. https://foodbank.sg/about/
+- Forward Singapore. *Imperfectly Edible* (SG Food Rescue). https://forwardsingapore.gov.sg/oursgrevamp/home-new/stories/imperfectly-edible
+- Charity Portal, Singapore – used to check charities in Manage Organisations. https://www.charities.gov.sg
+
+### Technical (how the app was built)
+- React. *State: A Component's Memory* – useState. https://react.dev/learn/state-a-components-memory
+- React. *Passing Props to a Component*. https://react.dev/learn/passing-props-to-a-component
+- React. *Sharing State Between Components* – lifting state up to App. https://react.dev/learn/sharing-state-between-components
+- React. *Conditional Rendering*. https://react.dev/learn/conditional-rendering
+- React. *Rendering Lists* – map and key. https://react.dev/learn/rendering-lists
+- React. *Responding to Events*. https://react.dev/learn/responding-to-events
+- React. *Updating Arrays in State* – spread, map and filter without mutating. https://react.dev/learn/updating-arrays-in-state
+- React. *&lt;input&gt;* – controlled inputs. https://react.dev/reference/react-dom/components/input
+- MDN. *Array.prototype.filter()*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
+- MDN. *Array.prototype.find()*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
+- MDN. *Array.prototype.sort()*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort
+- MDN. *Spread syntax (...)*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+- MDN. *Event: preventDefault()*. https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
+- C304 Cloud Application Development lesson materials (Lessons 2–12), Republic Polytechnic
