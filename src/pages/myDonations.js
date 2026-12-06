@@ -20,6 +20,10 @@ function DonorDonationCard({
   categoryName,
   donationRequests,
   organisations,
+  pendingCount,
+  isConfirmingCancel,
+  onAskCancel,
+  onKeep,
   onCancel,
   onApprove,
   onReject,
@@ -43,6 +47,9 @@ function DonorDonationCard({
         />
         {donation.status === "Available" && (
           <StatusBadge text={getTimeLeft(donation.expiryTime)} type="neutral" />
+        )}
+        {donation.status === "Available" && pendingCount > 0 && (
+          <StatusBadge text={`${pendingCount} pending`} type="neutral" />
         )}
       </div>
 
@@ -91,7 +98,7 @@ function DonorDonationCard({
                 {/* Only Pending requests on Available food can be answered */}
                 {request.status === "Pending" &&
                   donation.status === "Available" && (
-                    <div className="request-actions">
+                    <>
                       {/* Warn early if this request is too big */}
                       {request.quantity > donation.quantityLeft && (
                         <p className="muted">
@@ -99,32 +106,49 @@ function DonorDonationCard({
                         </p>
                       )}
 
-                      <button
-                        className="btn btn-primary"
-                        onClick={() => onApprove(request, donation)}
-                      >
-                        Approve
-                      </button>
-                      <button
-                        className="btn btn-secondary"
-                        onClick={() => onReject(request, donation)}
-                      >
-                        Reject
-                      </button>
-                    </div>
+                      {/* Approve and Reject side by side */}
+                      <div className="request-actions">
+                        <button
+                          className="btn btn-primary"
+                          onClick={() => onApprove(request, donation)}
+                        >
+                          Approve
+                        </button>
+                        <button
+                          className="btn btn-secondary"
+                          onClick={() => onReject(request, donation)}
+                        >
+                          Reject
+                        </button>
+                      </div>
+                    </>
                   )}
               </div>
             );
           })
         )}
       </div>
-      {canCancel && (
-        <button
-          className="btn btn-secondary"
-          onClick={() => onCancel(donation.id)}
-        >
+      {canCancel && !isConfirmingCancel && (
+        <button className="btn btn-secondary" onClick={onAskCancel}>
           Cancel donation
         </button>
+      )}
+
+      {canCancel && isConfirmingCancel && (
+        <div className="request-actions">
+          <p className="muted">
+            Cancel this donation? Pending requests will be cancelled too.
+          </p>
+          <button
+            className="btn btn-primary"
+            onClick={() => onCancel(donation.id)}
+          >
+            Yes, cancel
+          </button>
+          <button className="btn btn-secondary" onClick={onKeep}>
+            No, keep it
+          </button>
+        </div>
       )}
     </article>
   );
@@ -142,6 +166,8 @@ function MyDonations({
   const [statusFilter, setStatusFilter] = useState("All");
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  // Which donation is waiting for "Are you sure?" (null = none)
+  const [confirmCancelId, setConfirmCancelId] = useState(null);
 
   // Only THIS donor's donations
   const myDonations = donations.filter(
@@ -159,10 +185,20 @@ function MyDonations({
     (donation) => statusFilter === "All" || donation.status === statusFilter,
   );
 
-  // Newest first
-  const sortedDonations = [...shownDonations].sort(
-    (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
-  );
+  // How many Pending requests does one donation have?
+  function countPending(donationId) {
+    return requests.filter(
+      (request) =>
+        request.donationId === donationId && request.status === "Pending",
+    ).length;
+  }
+
+  // Donations with more pending requests first, then newest first
+  const sortedDonations = [...shownDonations].sort((a, b) => {
+    const pendingDiff = countPending(b.id) - countPending(a.id);
+    if (pendingDiff !== 0) return pendingDiff;
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
 
   // Cancel a donation (only allowed when nobody has been approved yet)
   function handleCancelDonation(donationId) {
@@ -182,6 +218,7 @@ function MyDonations({
           : request,
       ),
     );
+    setConfirmCancelId(null); // close the "Are you sure?" box
   }
 
   // Approve a charity's request (never more than what's left)
@@ -191,9 +228,9 @@ function MyDonations({
 
     // Check: enough food left?
     if (request.quantity > donation.quantityLeft) {
-      setErrorMessage(
-        `Can't approve: only ${donation.quantityLeft} ${donation.unit} left, but ${request.quantity} were requested.`,
-      );
+      const message = `Can't approve: only ${donation.quantityLeft} ${donation.unit} left, but ${request.quantity} were requested.`;
+      setErrorMessage(message); // red box at the top of the page
+      alert(message); // pop-up so the donor notices
       return; // stop here
     }
 
@@ -264,7 +301,14 @@ function MyDonations({
       {successMessage && (
         <p className="message message-success">{successMessage}</p>
       )}
-      {errorMessage && <p className="error-text">{errorMessage}</p>}
+      {errorMessage && (
+        <p
+          className="message"
+          style={{ color: "#b42318", backgroundColor: "#fee4e2" }}
+        >
+          {errorMessage}
+        </p>
+      )}
 
       {/* ----- Status tabs ----- */}
       <div className="tabs">
@@ -295,6 +339,10 @@ function MyDonations({
                 categoryName={category.name}
                 donationRequests={donationRequests}
                 organisations={organisations}
+                pendingCount={countPending(donation.id)}
+                isConfirmingCancel={confirmCancelId === donation.id}
+                onAskCancel={() => setConfirmCancelId(donation.id)}
+                onKeep={() => setConfirmCancelId(null)}
                 onCancel={handleCancelDonation}
                 onApprove={handleApprove}
                 onReject={handleReject}
