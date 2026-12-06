@@ -306,6 +306,8 @@ Logic
 
 ![GitHub Insights – commits per collaborator](screenshots/github-insights.png)
 
+In the graph, **yan-webDev** is Yan, **WeiXiangWee** is WX and **THETMONLINN654** is Linn. "claude" is not a team member: it is an AI assistant (Claude Code) listed as co-author on one of Linn's commits (`df864ca`), so that same commit is counted under both names.
+
 ## 📸 Screenshots of Core Features
 
 **Available Donations – search, category chips and filters (Yan)**
