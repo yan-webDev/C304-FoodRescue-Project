@@ -5,7 +5,7 @@ This repo is for our C304 CA1 Project: **FoodRescue**, a React web app that brin
 
 | Member | Student ID | Module |
 |---|---|---|
-| Yan Paing Oo | [25036509] | Charity module, shared setup and integration |
+| Yan Paing Oo | 25036509 | Charity module, shared setup and integration |
 | WX | [Student ID] | Donor module |
 | Linn | [Student ID] | Admin and Coordination module |
 
@@ -64,8 +64,8 @@ FoodRescue brings food donors and charities into one place. Donors list their su
 3. **Approve or Reject Requests** – See which charities requested your food and approve or reject them. The app won't approve more than the quantity left. When all food is approved, the donation becomes Fully Reserved and other pending requests are rejected automatically.
 
 ### Yan – Charity Module
-4. **Browse Available Donations** – Food from all verified donors shown as cards with a photo, quantity left, area and an expiry countdown. Food expiring soonest is shown first, food expiring within 3 hours gets a pulsing urgent badge, and food that suits your charity gets a "Matches your needs" badge.
-5. **Search and Filter** – Search by food name, and filter by category, area, storage type, Halal only or "expiring soon". A "Clear filters" button appears when nothing matches.
+4. **Browse Available Donations** – Food from all verified donors shown as list rows with a real food photo, quantity left (with a progress bar), area and an expiry countdown. Food expiring soonest is shown first, food expiring within 3 hours gets a pulsing urgent badge, and food that suits your charity gets a "Matches your needs" badge.
+5. **Search and Filter** – Search by food name, filter by category using clickable chips, and filter by area, storage type, Halal only or "expiring soon". Filters can be combined. A "Clear filters" button appears when nothing matches.
 6. **Request Food and Track Requests** – Open Donation Details (with a breadcrumb back to the list) and request part or all of a donation with a short note. The form checks the amount and blocks duplicate requests. My Requests shows Pending, Approved, Rejected and Cancelled tabs. Cancel a pending request. The donor's exact address and contact only appear after approval.
 
 ### Linn – Admin and Coordination Module
@@ -74,12 +74,12 @@ FoodRescue brings food donors and charities into one place. Donors list their su
 9. **Dashboard** – Shows food rescued (kg), pickups scheduled, people served and food expiring soon. Each role sees its own numbers, donors see their own impact, and the admin sees totals for the whole app.
 
 ### Shared (set up by Yan)
-- Role-based navigation bar (logo left, links centre, icons right)
+- Portal layout: top bar (logo, notification bell, profile menu) and a fixed left sidebar with role-based page links
 - Notification bell with unread count, built from real data (new requests for donors, approvals for charities, organisations waiting for verification for the admin), with "Mark all as read"
 - Profile menu with the "Viewing as (demo)" account switcher
 - Reusable components: DonationCard, StatusBadge, EmptyState
 - Food photos on all donation cards and the Donation Details page
-- "Market Fresh" visual design, hover effects and a phone layout
+- Clean portal-style design with real food photos, hover effects and a phone layout
 
 ## 🧭 Page and Navigation Flow
 
@@ -100,12 +100,12 @@ FoodRescue has eight pages.
 | Collection Schedule | Donor, Charity, Admin | Approved pickups, Collected → Distributed | `/schedule` |
 
 ### Navigation
-Every page has a navigation bar at the top. The links change depending on who is using the app:
+Every page has a top bar and a fixed sidebar on the left. The sidebar links change depending on who is using the app:
 - **Donor:** Dashboard · Create Donation · My Donations · Collection Schedule
 - **Charity:** Dashboard · Available Donations · My Requests · Collection Schedule
 - **Admin:** Dashboard · Manage Organisations · Collection Schedule
 
-On the right are the notification bell and the profile avatar. The profile menu holds the "Viewing as" switcher to choose which donor, charity or admin is using the app. Donation Details is not in the navigation bar: charities open it by clicking "View details" on a donation card and return to the list using the breadcrumb ("Available Donations › food name").
+The top bar holds the notification bell and the profile menu. The profile menu holds the "Viewing as" switcher to choose which donor, charity or admin is using the app. Donation Details is not in the sidebar: charities open it by clicking "View details" on a donation card and return to the list using the breadcrumb ("Available Donations › food name").
 
 ### Main user flow
 ```
@@ -145,7 +145,7 @@ Manage Organisations
 
 ```
 App  (state: currentUserId, page, selectedDonationId, organisations, donations, requests)
-├── Navbar                      (role links, notification bell, profile menu)  – Yan
+├── Navbar                      (top bar: bell, profile menu · sidebar: role links)  – Yan
 │
 ├── Dashboard                   – Linn
 │   ├── StatCard
@@ -183,7 +183,7 @@ App  (state: currentUserId, page, selectedDonationId, organisations, donations, 
 ```
 src/
   App.js                 state, page switching, passes props to pages
-  index.css              Market Fresh theme and all styles
+  index.css              portal layout and all styles
   components/            navbar.js, card.js, badge.js, empty.js
   pages/                 dashboard, donate, myDonations, available, details, myRequests, schedule, orgs
   helpers/helpers.js     getTimeLeft, isUrgent, formatDateTime, findById, getPhoto
@@ -238,9 +238,52 @@ The arrays are linked by ids, exactly like database tables:
 
 | Member | Module | Pages / components / features owned | Files |
 |---|---|---|---|
-| **Yan Paing Oo** | **Charity module, shared setup and integration** | **Features 4–6:** Available Donations (cards, search, 5 filters, "Matches your needs", urgent badge, sorting); Donation Details (request form, validation, duplicate check, breadcrumb); My Requests (status tabs, cancel, address only after approval). **Shared setup:** App.js state and page switching, Navbar (role links, notification bell, profile menu), DonationCard, StatusBadge, EmptyState, helpers, mock data, colour scheme and styling. **Integration:** merged teammates' branches, fixed integration issues (missing styles, pending requests stuck after food ran out, form validation gaps, deactivated donors' food still showing), added Add Organisation, food photos and the Market Fresh restyle. | `pages/available.js`, `pages/details.js`, `pages/myRequests.js`, `components/navbar.js`, `components/card.js`, `components/badge.js`, `components/empty.js`, `helpers/helpers.js`, `data/mockData.js`, `App.js`, `index.css` |
+| **Yan Paing Oo** | **Charity module** | **Features 4–6:** Available Donations (donation rows, search, category chips and filters, "Matches your needs", urgent badge, soonest-expiry sorting); Donation Details (request form, validation, duplicate check, breadcrumb); My Requests (status tabs with counts, cancel, address only after approval). **Component:** DonationCard. | `pages/available.js`, `pages/details.js`, `pages/myRequests.js`, `components/card.js` |
 | **WX** (git name "Jerry") | **Donor module** | **Features 1–3:** Create Donation (form with full validation, Halal, storage, expiry and pickup window); My Donations (status tabs, quantity left, cancel donation); approve / reject charity requests with the "never approve more than what's left" rule and Fully Reserved status | `pages/donate.js`, `pages/myDonations.js` |
 | **Linn** (git name "THETMONLINN654") | **Admin and Coordination module** | **Features 7–9:** Manage Organisations (verify / deactivate, tabs, search, Charity Portal link); Collection Schedule (pickups by status, Collected → Distributed with people served, late pickup badge, role-based view); Dashboard (impact numbers for each role, expiring soon, upcoming pickups, donor impact table) | `pages/orgs.js`, `pages/schedule.js`, `pages/dashboard.js` |
+
+### Shared setup and integration (Yan)
+
+Besides the charity module, Yan set up the shared files that every module uses, and integrated everyone's work.
+
+| File | What it does | Used by |
+|---|---|---|
+| `App.js` | Holds all shared data in state (organisations, donations, requests, current user, page), switches pages and passes data and setter functions to each page as props | Every page |
+| `components/navbar.js` | Top bar (logo, notification bell with "Mark all as read", profile menu with the "Viewing as" switcher) and the fixed sidebar with role-based page links | Every page |
+| `components/badge.js` | `StatusBadge`: coloured label for statuses and urgency | Details, My Requests, My Donations, Dashboard, Manage Organisations, Collection Schedule, DonationCard |
+| `components/empty.js` | `EmptyState`: message shown when a list has nothing to show | Available, Details, My Requests, My Donations, Dashboard, Manage Organisations, Collection Schedule |
+| `helpers/helpers.js` | Small shared functions: `findById`, `getTimeLeft`, `isUrgent`, `formatDateTime`, `getPhoto` | App, Navbar, DonationCard and every page |
+| `data/mockData.js` | Mock data for CA1 (pretend database), linked by ids like database tables | App (passed down to every page) |
+| `index.css` | Portal layout, colours, fonts and all styles | Whole app |
+| `public/images/` | Real food photos | DonationCard and Donation Details |
+
+**Integration work**
+- Merged teammates' branches into `test` and then `main`, and resolved merge conflicts.
+- Fixed integration issues: missing styles, pending requests stuck after food ran out, form validation gaps, and deactivated donors' food still showing.
+- Added Add Organisation, the real food photos and the portal layout redesign.
+
+
+### Improvement notes
+
+**Yan Paing Oo**
+
+*Design*
+- Redesigned the layout from a top navigation bar into a portal layout: a sticky top bar and a fixed sidebar, so navigation is always visible on every page.
+- Replaced the cartoon images with real food photos, so donations look realistic.
+- Changed the big donation cards into list rows that are easier to scan and compare.
+- Changed the category dropdown on Available Donations into clickable chips, so all categories are visible and one click filters the list.
+- Added a quantity-left progress bar on donation rows and the Donation Details page.
+
+*Logic (bugs found and fixed while integrating everyone's modules)*
+- Food from deactivated donors was still showing on Available Donations. It is now hidden by checking the donor's `verified` status.
+- Pending requests stayed stuck after a donation ran out. They are now handled when the food is fully reserved.
+- Closed gaps in form validation (empty, zero, decimal and too-large quantities on the request form).
+
+**WX**
+- *(to be added by WX)*
+
+**Linn**
+- *(to be added by Linn)*
 
 ### Contribution evidence
 - Every file starts with an owner comment, e.g. `// Yan - Charity module`.
@@ -249,12 +292,44 @@ The arrays are linked by ids, exactly like database tables:
 
 **GitHub Insights (commits per collaborator):**
 
-*(add screenshot here)*
+![GitHub Insights – commits per collaborator](screenshots/github-insights.png)
+
+## 📸 Screenshots of Core Features
+
+**Available Donations – search, category chips and filters (Yan)**
+
+![Available Donations](screenshots/available-donations.png)
+
+**Donation Details – request form with validation (Yan)**
+
+![Donation Details](screenshots/donation-details.png)
+
+**My Requests – status tabs (Yan)**
+
+![My Requests](screenshots/my-requests.png)
+
+**Create Donation (WX)**
+
+![Create Donation](screenshots/create-donation.png)
+
+**My Donations – approve or reject requests (WX)**
+
+![My Donations](screenshots/my-donations.png)
+
+**Dashboard (Linn)**
+
+![Dashboard](screenshots/dashboard.png)
+
+**Manage Organisations (Linn)**
+
+![Manage Organisations](screenshots/manage-organisations.png)
+
+**Collection Schedule (Linn)**
+
+![Collection Schedule](screenshots/collection-schedule.png)
 
 ## 🔗 GitHub Repository
 - Repository: https://github.com/yan-webDev/C304-FoodRescue-Project
 
 
 ## 📚 References
-
-*(To be added.)*
