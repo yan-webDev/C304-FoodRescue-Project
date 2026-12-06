@@ -347,3 +347,30 @@ In the graph, **yan-webDev** is Yan, **WeiXiangWee** is WX and **THETMONLINN654*
 
 
 ## 📚 References
+
+### Problem and context (why FoodRescue is needed)
+- Seah, L. H., & Tay, P. L. L. (2026). *Hunger Report III: Landscape Study of Local Food Support*. Institute of Policy Studies, NUS (commissioned by The Food Bank Singapore). https://lkyspp.nus.edu.sg/docs/default-source/ips/hunger-report-part-iii_landscape-study-of-local-food-support.pdf – shows providers lack real-time visibility of surplus food, leading to missed rescue opportunities, overlaps and scheduling conflicts.
+- Ministry of Social and Family Development (2022, 13 February). *Efforts to Prevent Duplication of Food Distribution to Reduce Manpower Wastage and to Ensure Consistency in Distribution Quantities*. https://www.msf.gov.sg/media-room/article/Efforts-To-Prevent-Duplication-Of-Food-Distribution-To-Reduce-Manpower-Wastage-And-To-Ensure-Consistency-In-Distribution-Quantities – food support is often uncoordinated and ad hoc, causing duplication and wastage.
+- National Environment Agency (NEA). *Food Waste Management* – food waste statistics for Singapore. https://www.nea.gov.sg/our-services/waste-management/3r-programmes-and-resources/food-waste-management
+- Ministry of Sustainability and the Environment (2026, 7 July). *Written Reply to Parliamentary Question on Food Waste Statistics*. https://www.mse.gov.sg/latest-news/written-reply-to-parliamentary-question-on-food-waste-statistics/
+- Singapore Food Agency (SFA). *Food Donation* – guidelines for food donors. https://www.sfa.gov.sg/food-safety-tips/safe-food-practices/food-donation
+- Singapore Statutes Online. *Good Samaritan Food Donation Act 2024*. https://sso.agc.gov.sg/Act/GSFDA2024
+- The Food Bank Singapore. *About Us*. https://foodbank.sg/about/
+- Forward Singapore. *Imperfectly Edible* (SG Food Rescue). https://forwardsingapore.gov.sg/oursgrevamp/home-new/stories/imperfectly-edible
+- Charity Portal, Singapore – used to check charities in Manage Organisations. https://www.charities.gov.sg
+
+### Technical (how the app was built)
+- React. *State: A Component's Memory* – useState. https://react.dev/learn/state-a-components-memory
+- React. *Passing Props to a Component*. https://react.dev/learn/passing-props-to-a-component
+- React. *Sharing State Between Components* – lifting state up to App. https://react.dev/learn/sharing-state-between-components
+- React. *Conditional Rendering*. https://react.dev/learn/conditional-rendering
+- React. *Rendering Lists* – map and key. https://react.dev/learn/rendering-lists
+- React. *Responding to Events*. https://react.dev/learn/responding-to-events
+- React. *Updating Arrays in State* – spread, map and filter without mutating. https://react.dev/learn/updating-arrays-in-state
+- React. *&lt;input&gt;* – controlled inputs. https://react.dev/reference/react-dom/components/input
+- MDN. *Array.prototype.filter()*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
+- MDN. *Array.prototype.find()*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
+- MDN. *Array.prototype.sort()*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort
+- MDN. *Spread syntax (...)*. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+- MDN. *Event: preventDefault()*. https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
+- C304 Cloud Application Development lesson materials (Lessons 2–12), Republic Polytechnic
